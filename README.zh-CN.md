@@ -2,17 +2,27 @@
 
 [English README](README.md)
 
-<p align="center"><img src="docs/images/hero-banner.png" alt="Codex 额度悬浮窗总览" width="1100"></p>
+<p align="center"><img src="docs/images/zh/overview.png" alt="Codex 额度悬浮窗总览" width="1100"></p>
 
 <p align="center"><strong>安静、离线优先的 Codex 额度与任务状态伴侣。</strong></p>
 
 <p align="center">
   <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases">下载 Windows / Apple Silicon Mac 版</a> ·
-  <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.0.4">v1.0.4 发行版</a> ·
+  <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.0">v1.1.0 发行版</a> ·
   <a href="LICENSE">MIT 许可证</a>
 </p>
 
 Codex 额度悬浮窗把需要随时关注的信息放在 Codex 旁边，不会变成另一个聊天客户端。Windows 或 macOS 桌面端用小型悬浮窗显示额度，详情页集中展示完整信息，同一 Wi‑Fi 下的手机可以通过内置局域网网页查看同一份快照。
+
+## v1.1.0 本次更新
+
+更新圆球与长条的主题配色和任务摘要；详情页增加额度进度条，已完成任务可折叠。设置新增匿名设备统计，默认关闭。
+
+在设置中自愿开启后，桌面端在启动时及每 5 分钟向 Cloudflare 发送随机安装编号、系统和版本。Cloudflare 会处理 IP 等网络信息。私人后台按编号哈希去重，近 10 分钟有上报算在线，不代表真实人数。关闭后清除本地编号、停止上报，已提交记录保留。不发送额度、对话或账号信息。
+
+双击悬浮球展开长条，再双击长条查看详情。旧版可在设置中检查更新，由你决定是否安装。
+
+[Windows x64 · EXE](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.0/Codex._1.1.0_x64-setup.exe) · [Apple Silicon · DMG (测试版)](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.0/Codex._1.1.0_aarch64.dmg) · [完整更新记录](CHANGELOG.md)
 
 ## 为什么做它
 
@@ -23,6 +33,8 @@ Codex 工作时会产生很多有用状态，但额度、重置时间和任务�
 - **重点照顾手机：**桌面端配对一次，手机打开局域网地址，即使离开电脑也能继续查看状态。
 
 ## 界面截图
+
+以下为 v1.1.0 界面，使用示例数据。如“行为”第三项缺少文字，请点选一次主题显示匿名统计说明，默认关闭。
 
 以下是桌面应用和局域网网页的实际界面截图，不是宣传样机。
 
@@ -40,7 +52,7 @@ Codex 工作时会产生很多有用状态，但额度、重置时间和任务�
 
 ### 悬浮视图
 
-<p align="center"><img src="docs/images/zh/desktop-orb.png" alt="桌面悬浮球" width="240"> <img src="docs/images/zh/desktop-capsule.png" alt="桌面胶囊" width="560"></p>
+<p align="center"><img src="docs/images/zh/desktop-orb.png" alt="桌面悬浮球" width="116"> <img src="docs/images/zh/desktop-capsule.png" alt="桌面胶囊" width="524"></p>
 
 双击悬浮球可循环切换悬浮球、胶囊和详情页。
 
@@ -48,17 +60,11 @@ Codex 工作时会产生很多有用状态，但额度、重置时间和任务�
 
 <p align="center"><img src="docs/images/zh/settings.png" alt="Codex 额度悬浮窗设置页" width="620"></p>
 
-设置页集中提供主题、开机自启、始终置顶、更新、仓库和联系入口。
+设置页集中提供主题、开机自启、始终置顶、匿名设备统计（默认关闭）、诊断报告、更新、仓库和联系入口。
 
-## v1.1.0 本次更新
+## 历史版本
 
-更新圆球与长条的主题配色和任务摘要；详情页增加额度进度条，已完成任务可折叠。设置新增匿名设备统计，默认关闭。
-
-在设置中自愿开启后，桌面端在启动时及每 5 分钟向 Cloudflare 发送随机安装编号、系统和版本。Cloudflare 会处理 IP 等网络信息。私人后台按编号哈希去重，近 10 分钟有上报算在线，不代表真实人数。关闭后清除本地编号、停止上报，已提交记录保留。不发送额度、对话或账号信息。
-
-v1.0.6 已于2026-10-16覆盖重建：统一验证日志、Hook通知和缓存的会话来源，过滤内部审查、建议消息等内部会话及未知来源，保留用户对话、自动化及正式团队对话。已安装旧1.0.6的用户请手动下载安装新包；同版本不会弹出升级提示。
-
-v1.0.5 新增本地诊断报告、每次启动检查一次更新，并修复大日志中的运行对话漏同步：报告生成后可先查看内容，再自行决定是否发送；软件不会自动上传报告。
+[v1.0.6 会话过滤与 v1.0.5 诊断报告等更新](CHANGELOG.md)
 
 ## v1.0.4 本次更新
 
@@ -138,7 +144,7 @@ v1.0.5 新增本地诊断报告、每次启动检查一次更新，并修复大�
 
 “更新数据”会明确显示正在更新、更新成功或暂时失败。托盘菜单提供“检查更新”。
 
-Windows 和 Apple Silicon macOS 发行流程由 GitHub Actions 构建。Windows 发布签名安装包；macOS 发布 `.app` / `.dmg` 和更新文件。首个 macOS 测试包暂未进行 Apple 签名和公证，首次打开时可能需要在系统设置中允许。
+Windows 和 Apple Silicon macOS 发行流程由 GitHub Actions 构建。Windows 发布安装包及独立的更新签名；macOS 发布 `.app` / `.dmg` 和更新文件。macOS 测试包未通过 Apple 公证，首次打开时可能需要在系统设置中允许。
 
 ## 安装
 
@@ -147,19 +153,19 @@ Windows 和 Apple Silicon macOS 发行流程由 GitHub Actions 构建。Windows 
 3. 启动 Codex，再启动 Codex 额度悬浮窗。
 4. 在详情页打开“配对”，复制或扫描局域网地址，在同一 Wi‑Fi 的手机上输入四位配对码。
 
-当前稳定版是 [v1.0.4](https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.0.4)，旧版本仍保留，不会被覆盖。
+当前稳定版是 [v1.1.0](https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.0)，旧版本仍保留，不会被覆盖。
 
 ## 工作方式
 
 悬浮界面和详情页共用内存中的 `SnapshotStore`。本机会话监听器和 Codex app-server 提供任务、额度和用量状态；当宿主提供生命周期 Hook 时，还可以补充提示、权限、停止和会话结束信号。局域网服务只向已配对设备提供同一份快照，不充当云端中转。
 
-趋势数据保存在本机。由重置时间生成的周期标识会开启新的 7 天记录；每次成功采样都按小时和来源保存。未来位置在到达前保持灰色，过去但没有新采样的位置沿用最后已知额度。
+趋势数据保存在本机。由重置时间生成的周期标识会开启新的 7 天记录；每次成功采样都按小时和来源保存。未来时段不绘制曲线，过去但没有新采样的位置沿用最后已知额度。
 
 ## 隐私与边界
 
 - 默认只读本机 Codex 状态，不收集或上传提示词、命令、凭据、会话正文或文件内容。
 - 每次启动会访问 GitHub 检查一次软件版本；同一新版本只自动提醒一次，安装仍需用户确认。
-- 手机网页仅限局域网访问，需要 Windows 主机保持开机；没有内置公网隧道或云端账户同步。
+- 手机网页仅限局域网访问，需要运行悬浮窗的电脑保持开机；没有内置公网隧道或云端账户同步。
 - 批准和拒绝始终在 Codex 中完成，悬浮窗不会自动批准。
 - 重置预测来自 LunarWerx 公开数据，可能过期或暂时不可用。
 - 更新签名私钥只应保存在 GitHub Actions Secrets，绝不提交到仓库。

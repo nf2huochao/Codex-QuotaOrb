@@ -2,17 +2,27 @@
 
 [中文说明 / Chinese README](README.zh-CN.md)
 
-<p align="center"><img src="docs/images/hero-banner.png" alt="Codex QuotaOrb overview" width="1100"></p>
+<p align="center"><img src="docs/images/en/overview.png" alt="Codex QuotaOrb overview" width="1100"></p>
 
 <p align="center"><strong>A quiet, local-first companion for watching Codex quota and task progress.</strong></p>
 
 <p align="center">
   <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases">Download for Windows / macOS Apple Silicon</a> ·
-  <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.0.4">v1.0.4 release</a> ·
+  <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.0">v1.1.0 release</a> ·
   <a href="LICENSE">MIT License</a>
 </p>
 
 Codex QuotaOrb keeps the information you need beside Codex without becoming another chat client. A small Windows or macOS HUD shows the current quota at a glance; the details view gives you the complete picture; a phone on the same Wi‑Fi can observe the same snapshot through the built-in LAN web view.
+
+## What's new in v1.1.0
+
+Refreshed orb and capsule with theme colors and a task summary. Details now show quota bars and collapsible completed tasks. Optional device statistics are off by default.
+
+If enabled in Settings, the desktop app sends a random installation ID, OS and version to a Cloudflare Worker on startup and every five minutes. Cloudflare processes network metadata such as IP addresses. The private dashboard counts hashed installation IDs (online within ten minutes), not people. Disabling clears the local ID and stops future reports; previously submitted records remain. No quota, chat or account data is sent.
+
+Double-click the orb to expand the capsule, then double-click the capsule for details. Check for updates in Settings and choose whether to install.
+
+[Windows x64 · EXE](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.0/Codex._1.1.0_x64-setup.exe) · [Apple Silicon · DMG (test build)](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.0/Codex._1.1.0_aarch64.dmg) · [Changelog](CHANGELOG.md)
 
 ## Why QuotaOrb
 
@@ -23,6 +33,8 @@ Codex exposes useful state while you work, but it is easy to lose the quota, res
 - **Designed for the phone:** pair once from the desktop, open the LAN address on a phone, and keep the dashboard available while you move away from the Windows screen.
 
 ## Screenshots
+
+v1.1.0 with sample data. If the third switch under Behavior has no label, select a theme to display the device statistics notice. It is off by default.
 
 These are captures of the desktop application and its LAN web view, not marketing mockups.
 
@@ -40,7 +52,7 @@ The mobile page is a responsive browser view of the same host snapshot. It needs
 
 ### Floating views
 
-<p align="center"><img src="docs/images/en/desktop-orb.png" alt="Desktop floating orb" width="240"> <img src="docs/images/en/desktop-capsule.png" alt="Desktop capsule" width="560"></p>
+<p align="center"><img src="docs/images/en/desktop-orb.png" alt="Desktop floating orb" width="116"> <img src="docs/images/en/desktop-capsule.png" alt="Desktop capsule" width="524"></p>
 
 Double-click the orb to cycle through the orb, capsule, and details views.
 
@@ -48,17 +60,11 @@ Double-click the orb to cycle through the orb, capsule, and details views.
 
 <p align="center"><img src="docs/images/en/settings.png" alt="Codex QuotaOrb settings page" width="620"></p>
 
-The settings page keeps theme, startup, always-on-top, update, repository, and contact controls together.
+The settings page keeps theme, startup, always-on-top, opt-in device statistics, diagnostics, update, repository, and contact controls together.
 
-## What's new in v1.1.0
+## Previous releases
 
-Refreshed orb and capsule with theme colors and a task summary. Details now show quota bars and collapsible completed tasks. Optional device statistics are off by default.
-
-If enabled in Settings, the desktop app sends a random installation ID, OS and version to a Cloudflare Worker on startup and every five minutes. Cloudflare processes network metadata such as IP addresses. The private dashboard counts hashed installation IDs (online within ten minutes), not people. Disabling clears the local ID and stops future reports; previously submitted records remain. No quota, chat or account data is sent.
-
-v1.0.6 was rebuilt on 2026-10-16 to admit only verified public sessions across logs, Hook events, and cached snapshots. Internal review, message suggestions, implementation subagents, and unknown origins stay out of ordinary task lists and counts; user chats, automations, and named team chats remain supported. Existing 1.0.6 users must manually reinstall the rebuilt package because the version is unchanged.
-
-v1.0.5 adds a local diagnostic report in Settings, checks for updates once after launch, and fixes active conversations missing from large session logs. Generate a report, review the preview, and choose whether to share the saved file; no report is uploaded automatically.
+[Session filtering in v1.0.6 and diagnostics in v1.0.5](CHANGELOG.md)
 
 ## What's new in v1.0.4
 
@@ -138,7 +144,7 @@ It also includes bilingual switching, start with Windows, always on top, and che
 
 The **Update data** action reports updating, success, or temporary failure so a refresh never feels ambiguous. The tray menu also includes **Check for updates**.
 
-Windows and Apple Silicon macOS releases are built by GitHub Actions. Windows publishes a signed installer; macOS publishes `.app` / `.dmg` and updater artifacts. The first macOS test package is not Apple-signed or notarized, so macOS may require allowing it in System Settings.
+Windows and Apple Silicon macOS releases are built by GitHub Actions. Windows publishes an installer with a separate updater signature; macOS publishes `.app` / `.dmg` and updater artifacts. The macOS test build is not notarized by Apple, so macOS may require allowing it in System Settings.
 
 ## Installation
 
@@ -147,19 +153,19 @@ Windows and Apple Silicon macOS releases are built by GitHub Actions. Windows pu
 3. Start Codex, then start Codex QuotaOrb.
 4. Open **Pair** in the details page, scan or copy the LAN address, and enter the four-digit code on a phone connected to the same Wi‑Fi.
 
-The current stable release is [v1.0.4](https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.0.4). Older releases remain available and are not overwritten.
+The current stable release is [v1.1.0](https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.0). Older releases remain available and are not overwritten.
 
 ## How it works
 
 QuotaOrb keeps one in-memory `SnapshotStore` for the floating surfaces and the details page. The local session watcher and Codex app-server channel supply task, quota, and usage state; lifecycle hooks can add prompt, permission, stop, and session-end signals when the host exposes them. The LAN server serves the same snapshot to paired devices and does not become a cloud relay.
 
-The trend store is local to the host. A reset-derived cycle key starts a new seven-day record; each successful sample is saved with its hour and source. Future slots remain gray until their time arrives, while unsampled past slots carry forward the last known value.
+The trend store is local to the host. A reset-derived cycle key starts a new seven-day record; each successful sample is saved with its hour and source. Future slots remain blank until their time arrives, while unsampled past slots carry forward the last known value.
 
 ## Privacy and boundaries
 
 - Reads local Codex state by default; does not collect or upload prompts, command content, credentials, session bodies, or file contents.
 - The app checks GitHub once on each launch; each new version is prompted once, and installation requires confirmation.
-- The mobile page is LAN-only and requires the Windows host to remain online; there is no built-in public tunnel or cloud account sync.
+- The mobile page is LAN-only and requires the desktop host to remain online; there is no built-in public tunnel or cloud account sync.
 - Approvals and rejections are always completed in Codex; QuotaOrb never auto-approves.
 - The reset forecast is based on public LunarWerx data and may become stale or unavailable.
 - Updater private keys belong only in GitHub Actions Secrets and must never be committed.
