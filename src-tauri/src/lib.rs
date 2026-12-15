@@ -7,6 +7,7 @@ pub(crate) mod hook_bridge;
 pub(crate) mod hook_diagnostics;
 pub(crate) mod lan_server;
 pub(crate) mod poller;
+mod presence;
 pub(crate) mod rollout_watcher;
 pub(crate) mod snapshot_cache;
 pub(crate) mod snapshot_store;
@@ -389,6 +390,8 @@ pub fn run() {
             respond_to_approval,
             set_window_expanded,
             get_autostart,
+            presence::get_presence,
+            presence::set_presence,
             set_autostart,
             get_always_on_top,
             set_always_on_top,
@@ -398,6 +401,7 @@ pub fn run() {
         ])
         .setup(move |app| {
             tray::setup_tray(app.handle())?;
+            app.manage(presence::Presence::start(app.path().app_local_data_dir()?));
             let state = app.state::<AppState>();
             let store = state.store.clone();
             // Task lifecycle comes from Codex's local session records, not the

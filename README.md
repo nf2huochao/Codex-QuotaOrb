@@ -50,6 +50,12 @@ Double-click the orb to cycle through the orb, capsule, and details views.
 
 The settings page keeps theme, startup, always-on-top, update, repository, and contact controls together.
 
+## What's new in v1.1.0
+
+Refreshed orb and capsule with theme colors and a task summary. Details now show quota bars and collapsible completed tasks. Optional device statistics are off by default.
+
+If enabled in Settings, the desktop app sends a random installation ID, OS and version to a Cloudflare Worker on startup and every five minutes. Cloudflare processes network metadata such as IP addresses. The private dashboard counts hashed installation IDs (online within ten minutes), not people. Disabling clears the local ID and stops future reports; previously submitted records remain. No quota, chat or account data is sent.
+
 v1.0.6 was rebuilt on 2026-10-16 to admit only verified public sessions across logs, Hook events, and cached snapshots. Internal review, message suggestions, implementation subagents, and unknown origins stay out of ordinary task lists and counts; user chats, automations, and named team chats remain supported. Existing 1.0.6 users must manually reinstall the rebuilt package because the version is unchanged.
 
 v1.0.5 adds a local diagnostic report in Settings, checks for updates once after launch, and fixes active conversations missing from large session logs. Generate a report, review the preview, and choose whether to share the saved file; no report is uploaded automatically.

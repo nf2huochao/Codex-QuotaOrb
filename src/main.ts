@@ -1,4 +1,5 @@
 import './styles.css'
+import './surfaces.css'
 import { invoke } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
 import { diffSnapshot, normalizeSnapshot, Snapshot } from './domain'
@@ -218,6 +219,8 @@ function renderView() {
       onDiagnosticsChanged: scheduleSettingsResize,
       getAutostart: getAutostartSetting,
       setAutostart: setAutostartSetting,
+      getPresence: async () => designPreview ? false : invoke<boolean>('get_presence'),
+      setPresence: async enabled => { if (!designPreview) await invoke('set_presence', { enabled }) },
       getAlwaysOnTop: getAlwaysOnTopSetting,
       setAlwaysOnTop: setAlwaysOnTopSetting,
       getCodexBinaryPath: getCodexBinaryPathSetting,
@@ -233,7 +236,7 @@ function renderView() {
     settingsRoot.hidden = true
     if (!islandView) islandView = mountFloatingIsland(islandRoot, () => { viewState = 'details'; renderView() })
     islandView.update(snapshot)
-    if (entering) resizeWindow(520, 120, false)
+    if (entering) resizeWindow(552, 120, false)
   } else {
     ballRoot.hidden = false
     islandRoot.hidden = true

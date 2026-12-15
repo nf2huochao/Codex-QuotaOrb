@@ -60,7 +60,7 @@ function islandSummary(snapshot: Snapshot) {
   const status = statusFor(snapshot)
   const counts = taskStatusCounts(snapshot.tasks)
   const taskCount = counts.needs_action + counts.running + counts.completed
-  return { status, taskCount }
+  return { status, taskCount, count: counts[status] }
 }
 
 function renderTaskStatusCounts(container: HTMLElement, snapshot: Snapshot, language: Language) {
@@ -109,7 +109,7 @@ export function mountFloatingBall(root: HTMLElement, onOpen: () => void): Mounte
       button.classList.toggle('island-stale', snapshot.status !== 'fresh')
       const status = statusFor(snapshot)
       statusDot.style.setProperty('--status-color', STATUS_COLOR[status])
-      button.setAttribute('aria-label', t('expandStatus', language))
+      button.setAttribute('aria-label', [percentLabel.textContent, statusLabel(status, language), t('expandStatus', language)].join(' · '))
       statusDot.setAttribute('aria-label', statusLabel(status, language))
       drawQuotaRing(ring, percent)
     },
@@ -164,11 +164,11 @@ export function mountFloatingIsland(root: HTMLElement, onOpen: () => void): Moun
       const weeklyPercent = snapshot.quotaRemainingPercent
       button.setAttribute('aria-label', t('openDetails', language))
       quotaLabel.textContent = plus ? `${t('weeklyShort', language)} ${weeklyPercent === undefined ? '--' : `${weeklyPercent}%`}` : t('weeklyRemaining', language)
-      quotaCopy.textContent = snapshot.status !== 'fresh' ? t('dataPending', language) : plus ? t('fiveHourQuota', language) : t('quotaAvailable', language)
+      quotaCopy.textContent = snapshot.status !== 'fresh' ? t('dataPending', language) : plus ? (language === 'en-US' ? '5-hour' : t('fiveHourQuota', language)) : t('quotaAvailable', language)
       const summary = islandSummary(snapshot)
       taskDot.style.setProperty('--status-color', STATUS_COLOR[summary.status])
       taskLabel.textContent = t('taskStatus', language)
-      taskCopy.textContent = summary.taskCount ? t('taskStatus', language) : t('noActiveTasks', language)
+      taskCopy.textContent = summary.taskCount ? `${language === 'en-US' ? {needs_action:'Pending',running:'Running',completed:'Done',none:'Idle'}[summary.status] : statusLabel(summary.status, language)} ${summary.count}` : t('noActiveTasks', language)
       renderTaskStatusCounts(taskCounts, snapshot, language)
       tokenLabelNode.textContent = tokenLabel(snapshot)
       tokenCopy.textContent = formatTokens(snapshot.todayTokens, language)

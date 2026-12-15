@@ -8,6 +8,8 @@ export interface SettingsActions {
   onCheckUpdates: () => Promise<void> | void
   onGenerateDiagnosticReport: () => Promise<{ text: string; saved_path: string }>
   onDiagnosticsChanged?: () => void
+  getPresence: () => Promise<boolean>
+  setPresence: (enabled: boolean) => Promise<void>
   getAutostart: () => Promise<boolean>
   setAutostart: (enabled: boolean) => Promise<void>
   getAlwaysOnTop: () => Promise<boolean>
@@ -36,7 +38,7 @@ export function mountSettingsPanel(root: HTMLElement, actions: SettingsActions):
   root.innerHTML = `<section class="settings-panel" aria-label="设置">
     <header class="settings-header"><div><small class="settings-kicker">CODEX</small><h1 class="settings-title"></h1></div><div class="settings-actions"><button class="close-button settings-language" type="button"></button><button class="close-button settings-back" type="button"></button></div></header>
     <section class="settings-section"><div class="settings-section-title"><strong class="appearance-label"></strong><small class="choose-theme-label"></small></div><div class="theme-grid"></div><button class="settings-reset-theme" type="button"></button></section>
-    <section class="settings-section"><strong class="behavior-label"></strong><label class="settings-switch"><span><b class="autostart-label"></b><small class="autostart-hint"></small></span><input class="autostart-input" type="checkbox"></label><label class="settings-switch"><span><b class="always-on-top-label"></b><small class="always-on-top-hint"></small></span><input class="always-on-top-input" type="checkbox"></label></section>
+    <section class="settings-section"><strong class="behavior-label"></strong><label class="settings-switch"><span><b class="autostart-label"></b><small class="autostart-hint"></small></span><input class="autostart-input" type="checkbox"></label><label class="settings-switch"><span><b class="always-on-top-label"></b><small class="always-on-top-hint"></small></span><input class="always-on-top-input" type="checkbox"></label><label class="settings-switch"><span><b class="presence-label"></b><small class="presence-hint"></small></span><input class="presence-input" type="checkbox"></label></section>
     <section class="settings-section"><div class="settings-section-title"><strong class="codex-path-label"></strong><small class="codex-path-hint"></small></div><input class="codex-path-input" type="text" spellcheck="false"><div class="settings-row settings-path-actions"><button class="settings-path-save" type="button"></button><button class="settings-path-clear" type="button"></button></div><small class="codex-path-status"></small></section>
     <section class="settings-section"><strong class="updates-label"></strong><div class="settings-row"><span><b class="check-updates-label"></b><small class="update-status"></small></span><button class="settings-update-button" type="button"></button></div></section>
     <section class="settings-section"><div class="settings-section-title"><strong class="diagnostics-label"></strong><small class="diagnostics-hint"></small></div><div class="settings-row settings-diagnostics-actions"><button class="settings-update-button diagnostics-generate" type="button"></button><button class="settings-update-button diagnostics-copy" type="button" hidden></button></div><small class="diagnostics-status" role="status"></small><textarea class="diagnostics-preview" readonly hidden></textarea></section>
@@ -65,7 +67,9 @@ export function mountSettingsPanel(root: HTMLElement, actions: SettingsActions):
     themeGrid.innerHTML = THEME_PRESETS.map((preset) => `<button class="theme-option${preset.id === active ? ' is-selected' : ''}" type="button" data-theme-id="${preset.id}" aria-pressed="${preset.id === active}"><span class="theme-swatches"><i style="--swatch:${preset.colors[0]}"></i><i style="--swatch:${preset.colors[1]}"></i><i style="--swatch:${preset.colors[2]}"></i></span><span>${esc(t(THEME_LABELS[preset.id], language))}</span></button>`).join('')
     themeGrid.querySelectorAll<HTMLButtonElement>('[data-theme-id]').forEach((button) => button.addEventListener('click', () => {
       setTheme(button.dataset.themeId as ThemeId)
-      renderThemes()
+      root.querySelector<HTMLElement>('.presence-label')!.textContent = t('presence', language)
+    root.querySelector<HTMLElement>('.presence-hint')!.textContent = t('presenceHint', language)
+    renderThemes()
     }))
   }
 
@@ -123,6 +127,7 @@ export function mountSettingsPanel(root: HTMLElement, actions: SettingsActions):
       } finally { input.disabled = false }
     })
   }
+  bindSwitch(root.querySelector<HTMLInputElement>('.presence-input')!, actions.getPresence, actions.setPresence)
   bindSwitch(autostartInput, actions.getAutostart, actions.setAutostart)
   bindSwitch(alwaysOnTopInput, actions.getAlwaysOnTop, actions.setAlwaysOnTop)
   const lockPath = (busy: boolean) => {

@@ -212,13 +212,17 @@ export function mountDetailsPanel(
   onOpenSettings?: () => void,
 ): MountedDetailsView {
   root.innerHTML = `<section class="details-panel" aria-label="额度详情">
-    <header class="details-drag-region" data-tauri-drag-region><div data-tauri-drag-region><small class="quota-status-label" data-tauri-drag-region>CODEX 额度状态</small><h1 class="details-title" data-tauri-drag-region></h1><small class="weekly-quota-note" data-tauri-drag-region></small></div><div class="details-actions"><button class="close-button language-toggle" type="button"></button><button class="close-button pairing-settings-button" type="button"></button><button class="close-button settings-button" type="button"></button></div></header>
-    <div class="detail-grid"><div><small class="reset-label">下次重置</small><strong class="reset-value"></strong></div><div><small class="plan-label">当前套餐</small><strong class="plan-value"></strong></div><div><small class="credits-label">可用重置机会</small><strong class="credits-value"></strong></div><div><small class="token-detail-label"></small><strong class="tokens-value"></strong></div></div>
+    <header class="details-drag-region" data-tauri-drag-region><div data-tauri-drag-region><small class="quota-status-label" data-tauri-drag-region>CODEX 额度状态</small></div><div class="details-actions"><button class="close-button language-toggle" type="button"></button><button class="close-button pairing-settings-button" type="button"></button><button class="close-button settings-button" type="button"></button></div></header>
+    <section class="quota-metrics">
+      <div><h1 class="details-title"></h1><small class="reset-label"></small> <strong class="reset-value"></strong><progress max="100"></progress></div>
+      <div><small class="weekly-quota-note"></small><progress max="100"></progress></div>
+    </section>
+    <div class="detail-grid"><div><small class="plan-label">当前套餐</small><strong class="plan-value"></strong></div><div><small class="credits-label">可用重置机会</small><strong class="credits-value"></strong></div><div><small class="token-detail-label"></small><strong class="tokens-value"></strong></div></div>
     <div class="freshness"></div>
-    <section class="reset-forecast-card" aria-label="Codex 重置预测"></section>
-    <div class="history-card" aria-label="近期趋势"><div class="history-head"><strong class="history-title">近期趋势</strong><div class="history-head-actions"><small class="history-window"></small><button class="history-toggle" type="button" hidden></button></div></div><div class="history-content"></div></div>
     <div class="pairing-settings" aria-label="配对设置" hidden></div>
     <div class="task-header"><strong class="task-header-label">任务状态</strong><span class="task-count"></span></div><ul class="task-list"></ul>
+    <div class="history-card" aria-label="近期趋势"><div class="history-head"><strong class="history-title">近期趋势</strong><div class="history-head-actions"><small class="history-window"></small><button class="history-toggle" type="button" hidden></button></div></div><div class="history-content"></div></div>
+    <section class="reset-forecast-card" aria-label="Codex 重置预测"></section>
     <div class="refresh-feedback" aria-live="polite"></div><button class="refresh-button" type="button"></button>
   </section>`
 
@@ -226,6 +230,7 @@ export function mountDetailsPanel(
   const title = root.querySelector<HTMLElement>('.details-title')!
   const quotaStatusLabel = root.querySelector<HTMLElement>('.quota-status-label')!
   const weeklyQuotaNote = root.querySelector<HTMLElement>('.weekly-quota-note')!
+  const [primaryMeter, weeklyMeter] = Array.from(root.querySelectorAll<HTMLProgressElement>('.quota-metrics progress'))
   const resetLabel = root.querySelector<HTMLElement>('.reset-label')!
   const resetValue = root.querySelector<HTMLElement>('.reset-value')!
   const planValue = root.querySelector<HTMLElement>('.plan-value')!
@@ -273,7 +278,7 @@ export function mountDetailsPanel(
   })
   refreshButton.addEventListener('click', onRefresh)
   if (onAdvance) panel.addEventListener('dblclick', (event) => {
-    if ((event.target as HTMLElement).closest('button,a,input,select,textarea') || window.getSelection()?.toString()) return
+    if ((event.target as HTMLElement).closest('button,a,input,select,textarea,summary') || window.getSelection()?.toString()) return
     onAdvance()
   })
 
@@ -344,6 +349,11 @@ export function mountDetailsPanel(
       resetLabel.textContent = plus ? t('fiveHourReset', language) : t('nextReset', language)
       resetValue.textContent = formatResetTime(plus ? snapshot.fiveHourResetsAt : snapshot.quotaResetsAt, language)
       weeklyQuotaNote.textContent = plus ? `${t('weeklyRemaining', language)} ${value(snapshot.quotaRemainingPercent)}${snapshot.quotaRemainingPercent === undefined ? '' : '%'}, ${t('quotaResetAt', language)} ${formatResetDate(snapshot.quotaResetsAt, language)}` : ''
+      primaryMeter.hidden = percent == null
+      primaryMeter.value = percent ?? 0
+      weeklyMeter.parentElement!.hidden = !plus
+      weeklyMeter.hidden = snapshot.quotaRemainingPercent == null
+      weeklyMeter.value = snapshot.quotaRemainingPercent ?? 0
       planValue.textContent = formatPlanLabel(snapshot.plan)
       creditsValue.textContent = value(snapshot.resetCredits)
       tokenDetailLabel.textContent = tokenLabel(snapshot)

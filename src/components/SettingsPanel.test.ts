@@ -7,6 +7,7 @@ function actions(): SettingsActions {
   return {
     onClose: vi.fn(), onCheckUpdates: vi.fn(),
     onGenerateDiagnosticReport: vi.fn().mockResolvedValue({ text: 'report', saved_path: 'report.txt' }),
+    getPresence: vi.fn().mockResolvedValue(false), setPresence: vi.fn().mockResolvedValue(undefined),
     getAutostart: vi.fn().mockResolvedValue(false), setAutostart: vi.fn().mockResolvedValue(undefined),
     getAlwaysOnTop: vi.fn().mockResolvedValue(false), setAlwaysOnTop: vi.fn().mockResolvedValue(undefined),
     getCodexBinaryPath: vi.fn().mockResolvedValue(null), setCodexBinaryPath: vi.fn().mockResolvedValue('codex'),
@@ -61,4 +62,21 @@ it('restores a failed switch write and removes stale diagnostic reports on retry
   expect(root.querySelector<HTMLTextAreaElement>('.diagnostics-preview')!.hidden).toBe(true)
   expect(root.querySelector<HTMLButtonElement>('.diagnostics-copy')!.hidden).toBe(true)
   view.destroy()
+})
+
+it('never opts in on render and lets the user turn reporting off', async () => {
+  const root = document.createElement('div')
+  document.body.append(root)
+  const a = actions()
+  const view = mountSettingsPanel(root, a)
+  await flush()
+  const input = root.querySelector<HTMLInputElement>('.presence-input')!
+  expect(input.checked).toBe(false)
+  expect(a.setPresence).not.toHaveBeenCalled()
+  input.click()
+  await flush()
+  input.click()
+  expect(vi.mocked(a.setPresence).mock.calls).toEqual([[true], [false]])
+  view.destroy()
+  root.remove()
 })

@@ -4,6 +4,13 @@ All notable changes to Codex QuotaOrb are documented here in Chinese and English
 
 Codex 额度悬浮窗的主要新增、改进和修复均在此以中英文记录。
 
+## v1.1.0 — 2026-12-16
+
+- 更新圆球与长条的主题配色和任务摘要；详情页增加额度进度条，已完成任务可折叠。设置新增匿名设备统计，默认关闭。
+- Refreshed orb and capsule with theme colors and a task summary. Details now show quota bars and collapsible completed tasks. Optional device statistics are off by default.
+- 统计按安装编号去重，最近 10 分钟有上报视为在线，不代表实际人数。关闭后停止发送、清除本地编号，不追溯删除已提交的记录。
+- Online means a consenting installation reported in the last 10 minutes, not a unique person. Disabling stops reports and clears the local ID, not past records.
+
 ## v1.0.6 — 2026-10-15
 
 Rebuilt on 2026-10-16 / 2026-10-16 覆盖重建：统一按已确认会话来源过滤日志、Hook、轮询和缓存任务，内部及未知来源会话不再进入普通列表或计数。已安装旧1.0.6的用户需要手动下载安装，版本号未变，不会触发版本升级提示。 / The rebuilt package admits only verified public sessions across every snapshot ingress. Existing 1.0.6 installations require a manual reinstall because the version number is unchanged.
