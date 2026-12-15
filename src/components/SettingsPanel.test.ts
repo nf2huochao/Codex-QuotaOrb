@@ -71,6 +71,9 @@ it('never opts in on render and lets the user turn reporting off', async () => {
   const view = mountSettingsPanel(root, a)
   await flush()
   const input = root.querySelector<HTMLInputElement>('.presence-input')!
+  expect(root.querySelector('.presence-hint')?.textContent).toContain('Cloudflare')
+  view.setLanguage('en-US')
+  expect(root.querySelector('.presence-label')?.textContent).toBe('Share anonymous device statistics')
   expect(input.checked).toBe(false)
   expect(a.setPresence).not.toHaveBeenCalled()
   input.click()

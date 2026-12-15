@@ -67,9 +67,7 @@ export function mountSettingsPanel(root: HTMLElement, actions: SettingsActions):
     themeGrid.innerHTML = THEME_PRESETS.map((preset) => `<button class="theme-option${preset.id === active ? ' is-selected' : ''}" type="button" data-theme-id="${preset.id}" aria-pressed="${preset.id === active}"><span class="theme-swatches"><i style="--swatch:${preset.colors[0]}"></i><i style="--swatch:${preset.colors[1]}"></i><i style="--swatch:${preset.colors[2]}"></i></span><span>${esc(t(THEME_LABELS[preset.id], language))}</span></button>`).join('')
     themeGrid.querySelectorAll<HTMLButtonElement>('[data-theme-id]').forEach((button) => button.addEventListener('click', () => {
       setTheme(button.dataset.themeId as ThemeId)
-      root.querySelector<HTMLElement>('.presence-label')!.textContent = t('presence', language)
-    root.querySelector<HTMLElement>('.presence-hint')!.textContent = t('presenceHint', language)
-    renderThemes()
+      renderThemes()
     }))
   }
 
@@ -84,6 +82,8 @@ export function mountSettingsPanel(root: HTMLElement, actions: SettingsActions):
     root.querySelector<HTMLElement>('.choose-theme-label')!.textContent = t('chooseTheme', language)
     root.querySelector<HTMLButtonElement>('.settings-reset-theme')!.textContent = t('restoreDefaults', language)
     root.querySelector<HTMLElement>('.behavior-label')!.textContent = t('behavior', language)
+    root.querySelector<HTMLElement>('.presence-label')!.textContent = t('presence', language)
+    root.querySelector<HTMLElement>('.presence-hint')!.textContent = t('presenceHint', language)
     root.querySelector<HTMLElement>('.autostart-label')!.textContent = t('autostart', language)
     root.querySelector<HTMLElement>('.autostart-hint')!.textContent = t('autostartHint', language)
     root.querySelector<HTMLElement>('.always-on-top-label')!.textContent = t('alwaysOnTop', language)
