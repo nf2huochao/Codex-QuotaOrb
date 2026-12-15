@@ -8,13 +8,17 @@
 
 <p align="center">
   <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases">Download for Windows / macOS Apple Silicon</a> ·
-  <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.0">v1.1.0 release</a> ·
+  <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.1">v1.1.1 release</a> ·
   <a href="LICENSE">MIT License</a>
 </p>
 
 Codex QuotaOrb keeps the information you need beside Codex without becoming another chat client. A small Windows or macOS HUD shows the current quota at a glance; the details view gives you the complete picture; a phone on the same Wi‑Fi can observe the same snapshot through the built-in LAN web view.
 
-## What's new in v1.1.0
+## What's new in v1.1.1
+
+Fixed the missing statistics label on first open and after switching languages. Reporting stays off by default. Update checks and downloads now support system proxy settings. If your previous version cannot connect, download the installer below and install it manually once.
+
+### Also included from v1.1.0
 
 Refreshed orb and capsule with theme colors and a task summary. Details now show quota bars and collapsible completed tasks. Optional device statistics are off by default.
 
@@ -22,7 +26,7 @@ If enabled in Settings, the desktop app sends a random installation ID, OS and v
 
 Double-click the orb to expand the capsule, then double-click the capsule for details. Check for updates in Settings and choose whether to install.
 
-[Windows x64 · EXE](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.0/Codex._1.1.0_x64-setup.exe) · [Apple Silicon · DMG (test build)](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.0/Codex._1.1.0_aarch64.dmg) · [Changelog](CHANGELOG.md)
+[Windows x64 · EXE](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.1/Codex._1.1.1_x64-setup.exe) · [Apple Silicon · DMG (test build)](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.1/Codex._1.1.1_aarch64.dmg) · [Changelog](CHANGELOG.md)
 
 ## Why QuotaOrb
 
@@ -34,7 +38,7 @@ Codex exposes useful state while you work, but it is easy to lose the quota, res
 
 ## Screenshots
 
-v1.1.0 with sample data. If the third switch under Behavior has no label, select a theme to display the device statistics notice. It is off by default.
+v1.1.1 with sample data.
 
 These are captures of the desktop application and its LAN web view, not marketing mockups.
 
@@ -153,7 +157,7 @@ Windows and Apple Silicon macOS releases are built by GitHub Actions. Windows pu
 3. Start Codex, then start Codex QuotaOrb.
 4. Open **Pair** in the details page, scan or copy the LAN address, and enter the four-digit code on a phone connected to the same Wi‑Fi.
 
-The current stable release is [v1.1.0](https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.0). Older releases remain available and are not overwritten.
+The current stable release is [v1.1.1](https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.1). Older releases remain available and are not overwritten.
 
 ## How it works
 

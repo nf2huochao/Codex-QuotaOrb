@@ -4,6 +4,12 @@ All notable changes to Codex QuotaOrb are documented here in Chinese and English
 
 Codex 额度悬浮窗的主要新增、改进和修复均在此以中英文记录。
 
+## v1.1.1 — 2026-12-16
+
+- 修复匿名统计开关首次打开时缺少说明、切换语言时文字未更新的问题。默认关闭。更新检查和下载支持读取系统代理设置。
+- Fixed the missing statistics label on first open and after switching languages. Reporting stays off by default. Update checks and downloads now support system proxy settings.
+- 旧版如无法检查更新，请手动安装一次 v1.1.1。 / If your old version cannot check for updates, install v1.1.1 manually once.
+
 ## v1.1.0 — 2026-12-16
 
 - 更新圆球与长条的主题配色和任务摘要；详情页增加额度进度条，已完成任务可折叠。设置新增匿名设备统计，默认关闭。

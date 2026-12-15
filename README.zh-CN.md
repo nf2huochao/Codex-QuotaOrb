@@ -8,13 +8,17 @@
 
 <p align="center">
   <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases">下载 Windows / Apple Silicon Mac 版</a> ·
-  <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.0">v1.1.0 发行版</a> ·
+  <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.1">v1.1.1 发行版</a> ·
   <a href="LICENSE">MIT 许可证</a>
 </p>
 
 Codex 额度悬浮窗把需要随时关注的信息放在 Codex 旁边，不会变成另一个聊天客户端。Windows 或 macOS 桌面端用小型悬浮窗显示额度，详情页集中展示完整信息，同一 Wi‑Fi 下的手机可以通过内置局域网网页查看同一份快照。
 
-## v1.1.0 本次更新
+## v1.1.1 本次更新
+
+修复匿名统计开关首次打开时缺少说明、切换语言时文字未更新的问题。默认关闭。更新检查和下载支持读取系统代理设置。 如果旧版无法连接 GitHub，请从下方下载并手动安装一次。
+
+### 延续 v1.1.0 的功能
 
 更新圆球与长条的主题配色和任务摘要；详情页增加额度进度条，已完成任务可折叠。设置新增匿名设备统计，默认关闭。
 
@@ -22,7 +26,7 @@ Codex 额度悬浮窗把需要随时关注的信息放在 Codex 旁边，不会�
 
 双击悬浮球展开长条，再双击长条查看详情。旧版可在设置中检查更新，由你决定是否安装。
 
-[Windows x64 · EXE](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.0/Codex._1.1.0_x64-setup.exe) · [Apple Silicon · DMG (测试版)](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.0/Codex._1.1.0_aarch64.dmg) · [完整更新记录](CHANGELOG.md)
+[Windows x64 · EXE](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.1/Codex._1.1.1_x64-setup.exe) · [Apple Silicon · DMG (测试版)](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.1/Codex._1.1.1_aarch64.dmg) · [完整更新记录](CHANGELOG.md)
 
 ## 为什么做它
 
@@ -34,7 +38,7 @@ Codex 工作时会产生很多有用状态，但额度、重置时间和任务�
 
 ## 界面截图
 
-以下为 v1.1.0 界面，使用示例数据。如“行为”第三项缺少文字，请点选一次主题显示匿名统计说明，默认关闭。
+以下为 v1.1.1 界面，使用示例数据。
 
 以下是桌面应用和局域网网页的实际界面截图，不是宣传样机。
 
@@ -153,7 +157,7 @@ Windows 和 Apple Silicon macOS 发行流程由 GitHub Actions 构建。Windows 
 3. 启动 Codex，再启动 Codex 额度悬浮窗。
 4. 在详情页打开“配对”，复制或扫描局域网地址，在同一 Wi‑Fi 的手机上输入四位配对码。
 
-当前稳定版是 [v1.1.0](https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.0)，旧版本仍保留，不会被覆盖。
+当前稳定版是 [v1.1.1](https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.1)，旧版本仍保留，不会被覆盖。
 
 ## 工作方式
 
