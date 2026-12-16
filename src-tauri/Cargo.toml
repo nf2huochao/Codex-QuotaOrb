@@ -1,6 +1,6 @@
 [package]
 name = "app"
-version = "1.1.1"
+version = "1.1.2"
 description = "Codex quota floating window for Windows and macOS"
 authors = ["nf2huochao"]
 license = "MIT"

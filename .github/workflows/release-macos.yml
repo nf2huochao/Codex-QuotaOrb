@@ -9,7 +9,7 @@ on:
       tag_name:
         description: "Existing release tag to receive the macOS test package"
         required: true
-        default: "v1.1.1"
+        default: "v1.1.2"
 
 permissions:
   contents: write
@@ -56,9 +56,11 @@ jobs:
           releaseBody: |
             ## 本次更新 / Release notes
 
-            - 修复匿名统计开关首次打开时缺少说明、切换语言时文字未更新的问题。默认关闭。更新检查和下载支持读取系统代理设置。
-            - Fixed the missing statistics label on first open and after switching languages. Reporting stays off by default. Update checks and downloads now support system proxy settings.
-            - 旧版如无法检查更新，请手动安装一次 v1.1.1。 / If your old version cannot check for updates, install v1.1.1 manually once.
+            - 桌面双额度并排显示，待处理任务优先，点击任务查看全文，支持折叠已完成任务和重置预测。优化英文窄窗布局。
+            - Compare both quotas side by side, review pending tasks first, open full task text and collapse completed tasks or the forecast. Improved English layout on narrow windows.
+            - 新装默认开启设备统计，升级保留原设置。启动及每 5 分钟向 Cloudflare 发送随机安装编号、系统和版本，可在设置 → 行为中关闭。不发送对话、账号或额度。
+            - Device statistics default to on for new profiles only. Upgrades keep your choice. A random installation ID, OS and version are sent to Cloudflare at startup and every five minutes. No chats, accounts or quotas. Disable in Settings → Behavior.
+            - 旧版如无法检查更新，请手动安装一次 v1.1.2。 / If your old version cannot check for updates, install v1.1.2 manually once.
             - Windows includes updater-signed artifacts. The Apple Silicon macOS package is not Apple-notarized and remains a test build.
 
             详细说明见仓库中的 CHANGELOG.md。

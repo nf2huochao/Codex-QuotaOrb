@@ -8,30 +8,25 @@
 
 <p align="center">
   <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases">下载 Windows / Apple Silicon Mac 版</a> ·
-  <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.1">v1.1.1 发行版</a> ·
+  <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.2">v1.1.2 发行版</a> ·
   <a href="LICENSE">MIT 许可证</a>
 </p>
 
 Codex 额度悬浮窗把需要随时关注的信息放在 Codex 旁边，不会变成另一个聊天客户端。Windows 或 macOS 桌面端用小型悬浮窗显示额度，详情页集中展示完整信息，同一 Wi‑Fi 下的手机可以通过内置局域网网页查看同一份快照。
 
-## 匿名设备统计 · 开发版
+## 匿名设备统计 · v1.1.2
 
-**新装首次使用默认开启，升级保留原有设置。** 可在「设置 → 行为 → 参与匿名设备统计」关闭。若清空所有应用数据，下次启动会被视为首次使用。已发布的 v1.1.1 安装包仍默认关闭。
+**新装首次使用默认开启，升级保留原有设置。** 可在「设置 → 行为 → 参与匿名设备统计」关闭。若清空所有应用数据，下次启动会被视为首次使用。
 
 开启后，桌面端在启动时及每 5 分钟向 Cloudflare 发送随机安装编号、系统和版本。Cloudflare 会处理 IP 等网络信息。私人后台按编号哈希去重，近 10 分钟有上报算在线，不代表真实人数。关闭后清除本地编号、停止上报，已提交记录保留。不发送额度、对话或账号信息。
 
-## v1.1.1 本次更新
+## v1.1.2 本次更新
 
-修复匿名统计开关首次打开时缺少说明、切换语言时文字未更新的问题。该版本默认关闭。更新检查和下载支持读取系统代理设置。 如果旧版无法连接 GitHub，请从下方下载并手动安装一次。
+桌面详情页并排显示 5 小时和本周剩余额度，待处理任务排在最前。点击任务可查看全文，已完成任务和重置预测可以折叠。英文按钮和标签适配窄窗口。
 
-### 延续 v1.1.0 的功能
+如果旧版无法连接 GitHub，请手动安装一次。双击悬浮球展开长条，再双击长条查看详情。旧版可在设置中检查更新，由你决定是否安装。
 
-更新圆球与长条的主题配色和任务摘要；详情页增加额度进度条，已完成任务可折叠。设置新增匿名设备统计，默认关闭。
-
-
-双击悬浮球展开长条，再双击长条查看详情。旧版可在设置中检查更新，由你决定是否安装。
-
-[Windows x64 · EXE](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.1/Codex._1.1.1_x64-setup.exe) · [Apple Silicon · DMG (测试版)](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.1/Codex._1.1.1_aarch64.dmg) · [完整更新记录](CHANGELOG.md)
+[Windows x64 · EXE](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.2/Codex._1.1.2_x64-setup.exe) · [Apple Silicon · DMG (测试版)](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.2/Codex._1.1.2_aarch64.dmg) · [完整更新记录](CHANGELOG.md)
 
 ## 为什么做它
 
@@ -43,7 +38,7 @@ Codex 工作时会产生很多有用状态，但额度、重置时间和任务�
 
 ## 界面截图
 
-截图来自当前源码，使用示例数据。**桌面新界面尚未包含在 v1.1.1 安装包中。** 手机局域网页面沿用原布局。
+截图为 v1.1.2 界面，使用示例数据。手机局域网页面沿用原布局。
 
 ### 桌面详情页
 
@@ -160,7 +155,7 @@ Windows 和 Apple Silicon macOS 发行流程由 GitHub Actions 构建。Windows 
 3. 启动 Codex，再启动 Codex 额度悬浮窗。
 4. 在详情页打开“配对”，复制或扫描局域网地址，在同一 Wi‑Fi 的手机上输入四位配对码。
 
-当前稳定版是 [v1.1.1](https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.1)，旧版本仍保留，不会被覆盖。
+当前稳定版是 [v1.1.2](https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.2)，旧版本仍保留，不会被覆盖。
 
 ## 工作方式
 

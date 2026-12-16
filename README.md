@@ -8,30 +8,25 @@
 
 <p align="center">
   <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases">Download for Windows / macOS Apple Silicon</a> ·
-  <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.1">v1.1.1 release</a> ·
+  <a href="https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.2">v1.1.2 release</a> ·
   <a href="LICENSE">MIT License</a>
 </p>
 
 Codex QuotaOrb keeps the information you need beside Codex without becoming another chat client. A small Windows or macOS HUD shows the current quota at a glance; the details view gives you the complete picture; a phone on the same Wi‑Fi can observe the same snapshot through the built-in LAN web view.
 
-## Device statistics · development build
+## Device statistics · v1.1.2
 
-**New profiles start with reporting on. Upgrades keep the existing setting.** Turn it off under **Settings → Behavior → Share anonymous device statistics**. If all app data is erased, the next launch is treated as a new profile. The v1.1.1 installers still default to off.
+**New profiles start with reporting on. Upgrades keep the existing setting.** Turn it off under **Settings → Behavior → Share anonymous device statistics**. If all app data is erased, the next launch is treated as a new profile.
 
 When enabled, the desktop app sends a random installation ID, OS and version to a Cloudflare Worker on startup and every five minutes. Cloudflare processes network metadata such as IP addresses. The private dashboard counts hashed installation IDs (online within ten minutes), not people. Disabling clears the local ID and stops future reports; previously submitted records remain. No quota, chat or account data is sent.
 
-## What's new in v1.1.1
+## What's new in v1.1.2
 
-Fixed the missing statistics label on first open and after switching languages. In v1.1.1, reporting defaults to off. Update checks and downloads now support system proxy settings. If your previous version cannot connect, download the installer below and install it manually once.
+Compare five-hour and weekly balances side by side. Pending tasks come first, and you can open the full task text or collapse completed tasks and the reset forecast. English controls now fit narrower desktop windows.
 
-### Also included from v1.1.0
+If an older version cannot reach GitHub, install the update manually once. Double-click the orb to expand the capsule, then double-click the capsule for details. Check for updates in Settings and choose whether to install.
 
-Refreshed orb and capsule with theme colors and a task summary. Details now show quota bars and collapsible completed tasks. Optional device statistics are off by default.
-
-
-Double-click the orb to expand the capsule, then double-click the capsule for details. Check for updates in Settings and choose whether to install.
-
-[Windows x64 · EXE](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.1/Codex._1.1.1_x64-setup.exe) · [Apple Silicon · DMG (test build)](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.1/Codex._1.1.1_aarch64.dmg) · [Changelog](CHANGELOG.md)
+[Windows x64 · EXE](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.2/Codex._1.1.2_x64-setup.exe) · [Apple Silicon · DMG (test build)](https://github.com/nf2huochao/Codex-QuotaOrb/releases/download/v1.1.2/Codex._1.1.2_aarch64.dmg) · [Changelog](CHANGELOG.md)
 
 ## Why QuotaOrb
 
@@ -43,7 +38,7 @@ Codex exposes useful state while you work, but it is easy to lose the quota, res
 
 ## Screenshots
 
-These screenshots use sample data from the current source tree. **The new desktop layout is not in the v1.1.1 installers.** The mobile LAN view keeps its existing layout.
+Screenshots show v1.1.2 with sample data. The mobile LAN view keeps its existing layout.
 
 ### Desktop details
 
@@ -160,7 +155,7 @@ Windows and Apple Silicon macOS releases are built by GitHub Actions. Windows pu
 3. Start Codex, then start Codex QuotaOrb.
 4. Open **Pair** in the details page, scan or copy the LAN address, and enter the four-digit code on a phone connected to the same Wi‑Fi.
 
-The current stable release is [v1.1.1](https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.1). Older releases remain available and are not overwritten.
+The current stable release is [v1.1.2](https://github.com/nf2huochao/Codex-QuotaOrb/releases/tag/v1.1.2). Older releases remain available and are not overwritten.
 
 ## How it works
 

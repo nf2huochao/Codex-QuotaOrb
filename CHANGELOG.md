@@ -4,7 +4,7 @@ All notable changes to Codex QuotaOrb are documented here in Chinese and English
 
 Codex 额度悬浮窗的主要新增、改进和修复均在此以中英文记录。
 
-## Unreleased / 尚未发布
+## v1.1.2 — 2026-12-16
 
 - 新装首次使用默认开启匿名设备统计，升级保留原设置。关闭后清除本机随机编号并记住关闭状态。
 - Device statistics default to on for new profiles only. Upgrades preserve preferences. Turning reporting off clears the local installation ID and saves the off state.
