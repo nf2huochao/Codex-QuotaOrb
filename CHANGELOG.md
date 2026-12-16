@@ -6,6 +6,8 @@ Codex 额度悬浮窗的主要新增、改进和修复均在此以中英文记�
 
 ## Unreleased / 尚未发布
 
+- 新装首次使用默认开启匿名设备统计，升级保留原设置。关闭后清除本机随机编号并记住关闭状态。
+- Device statistics default to on for new profiles only. Upgrades preserve preferences. Turning reporting off clears the local installation ID and saves the off state.
 - 桌面详情页并排显示 5 小时和本周额度，按状态汇总任务，待处理任务优先；点击查看完整内容，已完成任务和重置预测可折叠。趋势日期按天居中。
 - 调整英文标题、操作按钮和设置说明，避免窄窗口换行或遮挡。同步刷新中英文 README 的头图和界面截图。
 - Desktop details now compare five-hour and weekly balances and put pending tasks first. Open task text in a dialog, collapse completed tasks or the forecast, and read centered dates below the trend.

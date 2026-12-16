@@ -46,6 +46,7 @@ if (compactDemo) {
     })),
   }
 }
+let previewPresence = true
 let refreshing = false
 let pairingInfo: { address: string; code: string } | undefined
 let retryTimer: number | undefined
@@ -241,8 +242,11 @@ function renderView() {
       onDiagnosticsChanged: scheduleSettingsResize,
       getAutostart: getAutostartSetting,
       setAutostart: setAutostartSetting,
-      getPresence: async () => designPreview ? false : invoke<boolean>('get_presence'),
-      setPresence: async enabled => { if (!designPreview) await invoke('set_presence', { enabled }) },
+      getPresence: async () => designPreview ? previewPresence : invoke<boolean>('get_presence'),
+      setPresence: async enabled => {
+        if (designPreview) previewPresence = enabled
+        else await invoke('set_presence', { enabled })
+      },
       getAlwaysOnTop: getAlwaysOnTopSetting,
       setAlwaysOnTop: setAlwaysOnTopSetting,
       getCodexBinaryPath: getCodexBinaryPathSetting,

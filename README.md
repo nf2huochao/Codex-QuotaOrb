@@ -14,15 +14,20 @@
 
 Codex QuotaOrb keeps the information you need beside Codex without becoming another chat client. A small Windows or macOS HUD shows the current quota at a glance; the details view gives you the complete picture; a phone on the same Wi‑Fi can observe the same snapshot through the built-in LAN web view.
 
+## Device statistics · development build
+
+**New profiles start with reporting on. Upgrades keep the existing setting.** Turn it off under **Settings → Behavior → Share anonymous device statistics**. If all app data is erased, the next launch is treated as a new profile. The v1.1.1 installers still default to off.
+
+When enabled, the desktop app sends a random installation ID, OS and version to a Cloudflare Worker on startup and every five minutes. Cloudflare processes network metadata such as IP addresses. The private dashboard counts hashed installation IDs (online within ten minutes), not people. Disabling clears the local ID and stops future reports; previously submitted records remain. No quota, chat or account data is sent.
+
 ## What's new in v1.1.1
 
-Fixed the missing statistics label on first open and after switching languages. Reporting stays off by default. Update checks and downloads now support system proxy settings. If your previous version cannot connect, download the installer below and install it manually once.
+Fixed the missing statistics label on first open and after switching languages. In v1.1.1, reporting defaults to off. Update checks and downloads now support system proxy settings. If your previous version cannot connect, download the installer below and install it manually once.
 
 ### Also included from v1.1.0
 
 Refreshed orb and capsule with theme colors and a task summary. Details now show quota bars and collapsible completed tasks. Optional device statistics are off by default.
 
-If enabled in Settings, the desktop app sends a random installation ID, OS and version to a Cloudflare Worker on startup and every five minutes. Cloudflare processes network metadata such as IP addresses. The private dashboard counts hashed installation IDs (online within ten minutes), not people. Disabling clears the local ID and stops future reports; previously submitted records remain. No quota, chat or account data is sent.
 
 Double-click the orb to expand the capsule, then double-click the capsule for details. Check for updates in Settings and choose whether to install.
 
@@ -62,7 +67,7 @@ Double-click the orb to open the capsule, then the capsule for details. Double-c
 
 <p align="center"><img src="docs/images/en/settings.png" alt="Codex QuotaOrb settings page" width="620"></p>
 
-The settings page keeps theme, startup, always-on-top, opt-in device statistics, diagnostics, update, repository, and contact controls together.
+The settings page keeps theme, startup, always-on-top, device statistics, diagnostics, update, repository, and contact controls together.
 
 ## Previous releases
 

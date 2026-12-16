@@ -354,7 +354,10 @@ pub fn run() {
     let (store, _) = SnapshotStore::new_monitored(empty_snapshot());
     let client = Arc::new(AsyncMutex::new(None));
     let hook_bridge = hook_bridge::HookBridge::default();
-    let pairing_path = app_config_dir().join("pairing.json");
+    // Pairing creates the profile directory, so check before it runs.
+    let config_dir = app_config_dir();
+    let new_profile = presence::is_new_profile(&config_dir);
+    let pairing_path = config_dir.join("pairing.json");
     let pairing = Arc::new(RwLock::new(
         lan_server::load_or_create(&pairing_path).unwrap_or_else(|_| lan_server::PairingState {
             code: lan_server::create_code(),
@@ -401,7 +404,10 @@ pub fn run() {
         ])
         .setup(move |app| {
             tray::setup_tray(app.handle())?;
-            app.manage(presence::Presence::start(app.path().app_local_data_dir()?));
+            app.manage(presence::Presence::start(
+                app.path().app_local_data_dir()?,
+                new_profile,
+            ));
             let state = app.state::<AppState>();
             let store = state.store.clone();
             // Task lifecycle comes from Codex's local session records, not the

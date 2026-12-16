@@ -39,6 +39,24 @@ it('locks settings while loading and serializes path writes', async () => {
   view.destroy()
 })
 
+it('reflects an enabled new profile without writing until switched off', async () => {
+  const root = document.createElement('div')
+  document.body.append(root)
+  const a = actions()
+  vi.mocked(a.getPresence).mockResolvedValue(true)
+  const view = mountSettingsPanel(root, a)
+  await flush()
+  const input = root.querySelector<HTMLInputElement>('.presence-input')!
+  expect(input.checked).toBe(true)
+  expect(a.setPresence).not.toHaveBeenCalled()
+  input.click()
+  await flush()
+  expect(vi.mocked(a.setPresence).mock.calls).toEqual([[false]])
+  expect(input.checked).toBe(false)
+  view.destroy()
+  root.remove()
+})
+
 it('restores a failed switch write and removes stale diagnostic reports on retry', async () => {
   const root = document.createElement('div')
   const a = actions()
