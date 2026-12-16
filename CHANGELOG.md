@@ -4,6 +4,13 @@ All notable changes to Codex QuotaOrb are documented here in Chinese and English
 
 Codex 额度悬浮窗的主要新增、改进和修复均在此以中英文记录。
 
+## Unreleased / 尚未发布
+
+- 桌面详情页并排显示 5 小时和本周额度，按状态汇总任务，待处理任务优先；点击查看完整内容，已完成任务和重置预测可折叠。趋势日期按天居中。
+- 调整英文标题、操作按钮和设置说明，避免窄窗口换行或遮挡。同步刷新中英文 README 的头图和界面截图。
+- Desktop details now compare five-hour and weekly balances and put pending tasks first. Open task text in a dialog, collapse completed tasks or the forecast, and read centered dates below the trend.
+- Adjusted English labels and controls for narrower windows. Refreshed both README banners and screenshot sets.
+
 ## v1.1.1 — 2026-12-16
 
 - 修复匿名统计开关首次打开时缺少说明、切换语言时文字未更新的问题。默认关闭。更新检查和下载支持读取系统代理设置。

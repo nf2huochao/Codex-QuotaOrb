@@ -38,15 +38,13 @@ Codex exposes useful state while you work, but it is easy to lose the quota, res
 
 ## Screenshots
 
-v1.1.1 with sample data.
-
-These are captures of the desktop application and its LAN web view, not marketing mockups.
+These screenshots use sample data from the current source tree. **The new desktop layout is not in the v1.1.1 installers.** The mobile LAN view keeps its existing layout.
 
 ### Desktop details
 
 <p align="center"><img src="docs/images/en/desktop-details.png" alt="Codex QuotaOrb desktop details page" width="620"></p>
 
-The details page combines weekly quota, five-hour Plus quota, plan, reset credits, dated daily Token usage, reset forecast, the seven-day trend, and task status in one compact surface.
+Compare five-hour and weekly balances, then check pending tasks before running and completed ones. Click a task to read its full text. Times such as “18 min. ago” refer to the last activity, not the total runtime. Completed tasks and the reset forecast can be collapsed.
 
 ### Mobile LAN view
 
@@ -58,7 +56,7 @@ The mobile page is a responsive browser view of the same host snapshot. It needs
 
 <p align="center"><img src="docs/images/en/desktop-orb.png" alt="Desktop floating orb" width="116"> <img src="docs/images/en/desktop-capsule.png" alt="Desktop capsule" width="524"></p>
 
-Double-click the orb to cycle through the orb, capsule, and details views.
+Double-click the orb to open the capsule, then the capsule for details. Double-click the details heading to return to the orb.
 
 ### Settings
 
@@ -170,7 +168,7 @@ The trend store is local to the host. A reset-derived cycle key starts a new sev
 - Reads local Codex state by default; does not collect or upload prompts, command content, credentials, session bodies, or file contents.
 - The app checks GitHub once on each launch; each new version is prompted once, and installation requires confirmation.
 - The mobile page is LAN-only and requires the desktop host to remain online; there is no built-in public tunnel or cloud account sync.
-- Approvals and rejections are always completed in Codex; QuotaOrb never auto-approves.
+- When Codex provides an actionable approval request, you can approve or decline it in the desktop panel. Otherwise, respond in Codex. QuotaOrb never auto-approves.
 - The reset forecast is based on public LunarWerx data and may become stale or unavailable.
 - Updater private keys belong only in GitHub Actions Secrets and must never be committed.
 

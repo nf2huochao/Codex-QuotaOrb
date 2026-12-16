@@ -72,6 +72,7 @@ export function mountSettingsPanel(root: HTMLElement, actions: SettingsActions):
   }
 
   const renderCopy = () => {
+    panel.lang = language
     panel.setAttribute('aria-label', t('settings', language))
     root.querySelector<HTMLElement>('.settings-kicker')!.textContent = 'CODEX'
     root.querySelector<HTMLElement>('.settings-title')!.textContent = t('settings', language)

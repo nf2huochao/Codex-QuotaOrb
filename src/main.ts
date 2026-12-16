@@ -8,7 +8,7 @@ import { mountFloatingBall, mountFloatingIsland, MountedView } from './component
 import { mountSettingsPanel, MountedSettingsView } from './components/SettingsPanel'
 import { fetchResetForecast, ResetForecast, RESET_FORECAST_SOURCE_URL } from './resetForecast'
 import { getLanguage, LANGUAGE_EVENT, t } from './i18n'
-import { applyStoredTheme } from './theme'
+import { applyStoredTheme, setTheme } from './theme'
 
 const app = document.querySelector<HTMLMainElement>('#app')
 if (!app) throw new Error('app root is missing')
@@ -25,7 +25,27 @@ const fallback: Snapshot = designPreview
   : { status: 'stale', tasks: [], taskCounts: { none: 0, needsAction: 0, running: 0, completed: 0 }, activeTaskCount: 0, history: [], previousHistory: [], schemaVersion: '1.0', error: '等待连接 Codex app-server' }
 let snapshot = fallback
 type ViewState = 'ball' | 'summary' | 'details' | 'settings'
-let viewState: ViewState = 'ball'
+const compactDemo = designPreview && new URLSearchParams(location.search).has('compact')
+let viewState: ViewState = compactDemo ? 'details' : 'ball'
+if (compactDemo) {
+  document.body.style.background = '#efe8f6'
+  setTheme('dusty-plum', false)
+  const start = new Date()
+  start.setHours(0, 0, 0, 0)
+  const cycle = start.getTime() / 1000 + 5 * 86400
+  snapshot = { ...fallback, source: 'app-server-event', fiveHourRemainingPercent: 85,
+    quotaRemainingPercent: 61, resetCredits: 2, todayTokens: 260000000,
+    quotaResetsAt: cycle, historyCycleKey: cycle,
+    history: Array.from({length: 55}, (_, i) => ({at: cycle - (168 - i) * 3600, quotaRemainingPercent: 100 - Math.round(i * 39 / 54)})),
+    tasks: ['首页改版','订单同步','报表优化','更新文档','修复搜索'].map((title, i) => ({
+      id: String(i), title, acknowledged: false, updatedAt: previewNow - [0,18,6,23,41][i] * 60,
+      activity: ['确认新版首页布局','同步订单数据至后台','优化报表查询速度','更新安装指南','验证搜索筛选条件'][i],
+      status: i === 0 ? 'needs_action' : i < 3 ? 'running' : 'completed',
+      approvalRequestId: i === 0 ? 'preview' : undefined,
+      waitingReason: i === 0 ? '等待批准或回复' : undefined,
+    })),
+  }
+}
 let refreshing = false
 let pairingInfo: { address: string; code: string } | undefined
 let retryTimer: number | undefined
@@ -79,7 +99,7 @@ function scheduleDetailsResize() {
       const desiredHeight = Math.ceil(panel.scrollHeight + 32)
       const screenHeight = window.screen?.availHeight ?? 0
       const screenLimit = screenHeight > 0 ? Math.max(360, screenHeight - 24) : desiredHeight
-      resizeWindow(620, Math.min(desiredHeight, screenLimit), true)
+      resizeWindow(644, Math.min(desiredHeight, screenLimit), true)
     }
   })
 }
@@ -88,7 +108,7 @@ function scheduleSettingsResize() {
   if (viewState !== 'settings') return
   window.requestAnimationFrame(() => {
     const panel = settingsRoot.querySelector<HTMLElement>('.settings-panel')
-    if (panel) resizeWindow(620, Math.min(Math.ceil(panel.scrollHeight + 32), 900), true)
+    if (panel) resizeWindow(644, Math.min(Math.ceil(panel.scrollHeight + 32), 900), true)
   })
 }
 
@@ -193,6 +213,8 @@ function renderView() {
           detailsView?.setPairingInfo(next)
         }).catch(() => undefined)
       }, async (taskId, decision) => {
+        if (compactDemo) return applySnapshot({ ...snapshot, tasks: snapshot.tasks.map(task =>
+          task.id === taskId ? { ...task, status: decision === 'accept' ? 'running' : 'none', approvalRequestId: undefined } : task) })
         try {
           await invoke('respond_to_approval', { taskId, decision })
           await refresh()
@@ -303,6 +325,7 @@ async function refresh(manual = false): Promise<boolean> {
 }
 
 async function acknowledge(taskId: string) {
+  if (compactDemo) return applySnapshot({ ...snapshot, tasks: snapshot.tasks.filter(task => task.id !== taskId) })
   try {
     if (!await invoke<boolean>('acknowledge_task', { taskId })) throw new Error('not-completed')
     applySnapshot(normalizeSnapshot(await invoke('get_snapshot')))
@@ -317,6 +340,8 @@ window.addEventListener(LANGUAGE_EVENT, () => {
   islandView?.setLanguage(language)
   detailsView?.setLanguage(language)
   settingsView?.setLanguage(language)
+  scheduleDetailsResize()
+  scheduleSettingsResize()
 })
 
 async function refreshResetForecast() {
@@ -328,6 +353,7 @@ async function refreshResetForecast() {
 // A small test bridge uses the same coalesced path as Tauri events in design preview.
 ;(window as Window & { __codexTestApplySnapshot?: (value: unknown) => void }).__codexTestApplySnapshot = queueSnapshot
 
+detailsRoot.addEventListener('toggle', scheduleDetailsResize, true)
 renderView()
 restoreAlwaysOnTopSetting()
 void refreshResetForecast()

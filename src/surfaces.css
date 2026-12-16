@@ -19,25 +19,179 @@
 :root[data-theme] .quota-ring {background:conic-gradient(var(--accent) 0 var(--quota),color-mix(in srgb,var(--theme-muted) 23%,var(--cream)) var(--quota) 360deg)}
 .ball-gauge,.quota-gauge {display:grid;place-items:center;flex:none}
 .ball-gauge b,.quota-gauge b {line-height:1}
-.details-panel,.settings-panel {font-variant-numeric:tabular-nums}
-:root[data-theme] .details-panel .quota-status-label {font-size:19px;font-weight:700;color:var(--theme-ink)}
-.quota-status-label::before {content:"";display:inline-block;vertical-align:middle;width:22px;height:22px;border:4px solid var(--accent);border-right-color:var(--sage);border-radius:50%;margin-right:9px}
-.quota-metrics {display:flex;gap:18px;margin-top:12px}
-.quota-metrics>div {flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px}
-.quota-metrics>div[hidden] {display:none}
-.quota-metrics .details-title,.quota-metrics .weekly-quota-note {font-size:17px;white-space:normal;margin:0;line-height:1.4;flex-basis:100%;font-weight:700}
-.quota-metrics .reset-label,.quota-metrics .reset-value {font-size:12px;color:var(--theme-muted)}
-.quota-metrics progress {width:100%;height:8px;align-self:flex-end;accent-color:var(--accent);margin-top:4px}
-.detail-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
-.review-group {padding-top:8px;font-size:13px}
-.review-group summary {cursor:pointer;padding:6px 0}
+
+:root[data-theme] {
+  --tint:#e2e9d6;
+  --theme-inset:color-mix(in srgb,var(--tint) 48%,var(--cream));
+  --theme-muted:color-mix(in srgb,var(--theme-ink) 85%,var(--cream));
+  --lift:inset 1px 1px 3px white,0 4px 10px #3020411c;
+}
+:root[data-theme="dusty-plum"] {--tint:#e3d6ef}
+:root[data-theme="mist-blue"] {--tint:#cfe5e9}
+:root[data-theme="graphite"] {
+  --cream:#232b28; --theme-ink:#e3eee4; --accent:#9dc6ae; --tint:#38493f;
+  --lift:0 2px 6px #0004;
+}
+#details-root,#settings-root {width:min(100%,616px);margin:auto;min-width:0}
+:root[data-theme] :is(.details-panel,.settings-panel) {
+  font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+  background:var(--cream);color:var(--theme-ink);border:0;border-radius:23px;
+  padding:21px 24px 17px;box-shadow:0 12px 35px #29203916,inset 1px 1px 3px #ffffff66;
+  container-type:inline-size;
+}
+:root[data-theme] :is(.details-panel,.settings-panel) button:not(.theme-option,[role=switch]) {
+  background:var(--cream);color:var(--theme-ink);border:none;border-radius:32px;
+  box-shadow:var(--lift);padding:6px 14px;font:inherit;cursor:pointer;
+}
+:root[data-theme] :is(.details-panel,.settings-panel) button:not(:disabled):hover {background:var(--tint)}
+.details-panel .details-drag-region {min-height:41px}
+.details-panel header>.details-actions {gap:10px}
+.details-panel header h1 {white-space:nowrap;display:flex;align-items:center;gap:10px;margin:0;font-size:24px;line-height:1.35}
+.header-meter {
+  flex:none;width:41px;aspect-ratio:1;border-radius:50%;
+  background:conic-gradient(var(--accent) var(--quota),#deded1 0);
+  mask:radial-gradient(closest-side,transparent 75%,black 79%);
+}
+.details-panel small {font-size:14px;line-height:1.5;letter-spacing:normal}
+.quota-metrics {display:flex;gap:16px;margin:19px 0 12px}
+.quota-metrics>div:not([hidden]) {
+  flex:1;min-width:0;display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr);column-gap:12px;
+}
+.quota-metrics>div+div {border-left:1px solid #80768832;padding-left:16px}
+.quota-metrics strong {grid-column:span 2;font-size:16px}
+:root[data-theme] .quota-metrics .weekly-quota-note {color:inherit;margin:0;font-size:16px}
+.quota-metrics b {font-size:40px;line-height:1.25;grid-row:span 2}
+.quota-metrics small {white-space:normal}
+.quota-metrics progress {width:100%;height:9px;border:none;appearance:none}
+.quota-metrics progress::-webkit-progress-bar {background:var(--tint);border-radius:10px}
+.quota-metrics progress::-webkit-progress-value {background:var(--accent);border-radius:10px}
+.detail-grid {grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}
+:root[data-theme] :is(.detail-grid>div,.settings-section,.reset-forecast-card,.pairing-card) {
+  background:var(--theme-inset);box-shadow:none;border-radius:14px;padding:11px;
+}
+.detail-grid strong {font-size:17px;margin:0}
+.details-panel .freshness {margin:0 0 15px;font-size:14px;line-height:1.5}
+.freshness::before,.row-status .status-dot {
+  display:inline-block;width:11px;height:11px;flex:none;background:var(--status-color,#dc9228);border:0;border-radius:50%;
+  box-shadow:inset 1px 1px 2px #fff7;
+}
+.freshness::before {content:"";margin-right:5px}
+.freshness.fresh {--status-color:#699956}
+.task-header,.details-panel .history-card {border-top:1px solid #72647a33;padding-top:13px}
+.task-header,.history-title {font-size:19px;line-height:1.35;margin:0}
+.task-header .task-count {font-size:14px;white-space:pre-wrap;line-height:1.5}
+.details-panel .task-list {max-height:none;overflow:visible}
+.task-row {border:0;border-bottom:1px solid #86779929;padding:10px 4px;gap:14px}
+.row-status {display:flex;align-items:center;gap:10px;flex:0 0 99px;font-size:14px}
+.task-copy strong {font-size:15px}
+.task-copy small {font-size:13px}
+.task-copy .task-reason {white-space:nowrap}
+.task-row time {font-size:14px}
+:root[data-theme] .details-panel .task-row button {font-size:13px;padding:5px 10px}
+:root[data-theme] .details-panel .task-row :is(.ack-button,.task-view) {background:var(--tint)}
 .review-group ul {padding:0;list-style:none}
+.details-panel summary {cursor:pointer;font-weight:600;line-height:1.5}
+.review-group summary {padding:10px 4px}
+:root[data-theme] .details-panel .history-card {margin:10px 0;padding:13px 0 0;background:none;box-shadow:none;border-radius:0}
+:root[data-theme] .details-panel .history-title {color:var(--theme-ink);font-size:19px}
+:root[data-theme] .details-panel .history-toggle {font-size:13px}
+.history-summary {font-size:14px}
+.history-chart-wrap {height:auto}
+.history-chart {height:114px;margin:8px 0 4px}
+.history-day-labels {display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.history-day-labels span {font:inherit;font-size:13px;letter-spacing:normal}
+.details-panel .task-copy .task-reason {color:var(--theme-muted)!important}
+.details-panel .reset-forecast-source {font-size:13px}
+.details-panel .reset-forecast-source a {color:var(--theme-ink);background:none;box-shadow:none}
+.details-panel .reset-forecast-source .reset-forecast-evidence {text-decoration:underline}
 .details-panel .history-line {stroke:var(--accent)}
-:root[data-theme] .details-panel .refresh-button {background:var(--accent);color:var(--cream)}
-@media(max-width:510px){
- .island-segment {gap:4px}
- .island-segment strong {font-size:13px}
- .island-segment small {font-size:11px}
- .quota-metrics {flex-direction:column;gap:10px}
- .detail-grid>div {padding:8px}
+.reset-forecast-card summary {font-size:17px;padding-bottom:5px}
+.reset-forecast-card .reset-forecast-grid>div {background:var(--cream);box-shadow:none;text-align:center}
+.reset-forecast-card .reset-forecast-grid small {font-size:12px;white-space:normal}
+:root[data-theme] .details-panel button.refresh-button:not(:disabled) {background:var(--tint);padding:9px 20px;font-weight:600}
+.settings-panel .settings-section strong {font-size:17px}
+.settings-panel .settings-section small {font-size:13px}
+.settings-panel .theme-option {font-size:13px;padding:10px;background:var(--cream);box-shadow:var(--lift)}
+.settings-panel .theme-option.is-selected {outline:2px solid var(--accent);border-color:transparent}
+.settings-panel .settings-switch b {font-size:15px}
+.settings-panel .settings-section button:disabled {opacity:.65}
+.details-panel .task-header .task-count {font-weight:400}
+.details-panel .task-row:has(.approval-actions) {padding-right:0}
+.details-panel .task-row time {white-space:nowrap}
+.details-panel .task-row .status-dot {background:var(--signal)}
+.details-panel .task-row {--signal:#a8ada3}
+.details-panel .task-row[data-status=needs_action] {--signal:#c84e65}
+.details-panel .task-row[data-status=running] {--signal:#dc9228}
+.details-panel .task-row[data-status=completed] {--signal:#699956}
+:root[data-theme] .settings-panel .settings-section {margin:14px 0;padding:15px}
+:root[data-theme] .settings-panel .settings-section button:not(.theme-option,[role=switch]) {font-size:13px;padding:6px 12px}
+@container(max-width:510px) {
+  .task-row,.task-header {gap:7px}
+  .row-status {flex-basis:74px;font-size:12px;gap:4px}
+  .task-row .task-copy {min-width:0}
+  :root[data-theme] .details-panel:lang(en) .task-row button {padding-inline:6px;font-size:12px}
+  .details-panel:lang(en) .task-row {gap:6px}
+  .details-panel:lang(en) .row-status {flex-basis:64px}
+  .task-header .task-count {font-size:12px}
+  .details-panel .freshness,.details-panel .history-summary {font-size:12px}
+  .details-panel header,.details-panel header>.details-actions {gap:5px}
+  .header-meter {display:none}
+  .details-panel header h1 {font-size:18px}
+  :root[data-theme] .details-panel header button {padding:6px 9px;font-size:12px}
+  .quota-metrics>div:not([hidden]) {display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+  .quota-metrics b {font-size:29px}
+  .quota-metrics progress {margin-top:auto}
+  .detail-grid>div small {font-size:12px;white-space:normal}
+  .detail-grid strong {font-size:15px}
+  .history-day-labels span {font-size:11px}
+}
+@media(max-width:510px) {
+  :root[data-theme] :is(.details-panel,.settings-panel) {padding:16px 12px}
+  :root[data-theme] .detail-grid>div {padding:8px 5px}
+  .island-segment {gap:4px}
+  .island-segment strong {font-size:13px}
+  .island-segment small {font-size:11px}
+}
+.task-list .task-copy {cursor:pointer}
+.task-dialog {width:min(360px,92%);border:0;border-radius:20px;padding:24px;background:var(--cream);color:var(--theme-ink);overflow-wrap:anywhere}
+.task-dialog::backdrop {background:#20202c50}
+.task-dialog form {float:right;margin-left:8px}
+.task-dialog h2 {margin:0;font-size:19px}
+.task-dialog p,.details-panel .task-dialog small {white-space:pre-wrap}
+.details-panel button,.settings-panel button,.settings-section-title strong,.task-row .row-status {white-space:nowrap}
+.details-panel:lang(en) .quota-metrics small {white-space:nowrap;font-size:13px}
+.details-panel:lang(en) .quota-metrics b.three-digits {font-size:35px}
+.details-panel:lang(en) .task-row {gap:9px}
+.details-panel:lang(en) .row-status {flex-basis:79px}
+:root[data-theme] .details-panel:lang(en) .task-row button {padding-inline:8px}
+.details-panel:lang(en) .reset-forecast-grid small {font-size:11px;white-space:nowrap}
+.settings-panel .settings-section-title small {min-width:0}
+.settings-panel .settings-switch input:checked {background:var(--accent)}
+.settings-panel .settings-switch input:checked::after {background:var(--cream)}
+@container(max-width:510px) {
+  .details-panel:lang(en) .quota-metrics small {font-size:12px}
+  :root[data-theme] .details-panel:lang(en) .quota-metrics strong {font-size:13px}
+  .settings-panel .settings-section-title {gap:4px}
+  .settings-panel .settings-section-title strong {font-size:14px}
+  .settings-panel .settings-switch .presence-hint {font-size:11px}
+  .settings-panel .settings-section-title small {font-size:11px}
+}
+.settings-panel:lang(en) .presence-hint {font-size:12px}
+.settings-panel .settings-switch b,.settings-panel .settings-row b {white-space:nowrap}
+.details-panel:lang(en) .reset-forecast-grid>div {padding-inline:2px}
+.details-panel:lang(en) .task-header .task-count {white-space:pre}
+@container (min-width:420px) and (max-width:510px) {
+  .details-panel:lang(en) .reset-forecast-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+  .details-panel:lang(en) .reset-forecast-grid :is(small,strong) {font-size:10px!important}
+  .settings-panel:lang(en) .presence-hint {font-size:11px}
+}
+@container (max-width:419px) {
+  .details-panel:lang(en) .history-summary,.details-panel:lang(en) .freshness {font-size:11px}
+  .details-panel:lang(en) .task-header-label {font-size:15px}
+  .details-panel:lang(en) .task-header .task-count {font-size:11px}
+  .details-panel:lang(en) .task-row .approval-actions {gap:2px}
+  .details-panel:lang(en) .task-row {gap:4px}
+  .details-panel:lang(en) .task-copy strong {font-size:13px}
+  .details-panel:lang(en) .task-copy small {font-size:11px}
 }

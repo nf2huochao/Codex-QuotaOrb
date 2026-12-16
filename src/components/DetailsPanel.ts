@@ -1,6 +1,6 @@
-import { Snapshot, STATUS_COLOR, taskStatusCounts, TaskStatus } from '../domain'
-import { ApprovalDecision, renderTaskList } from './TaskList'
-import { MountedView } from './FloatingIsland'
+import { Snapshot, taskStatusCounts } from '../domain'
+import { ApprovalDecision, renderTaskList, statusLabel, updateActivityTimes } from './TaskList'
+import { MountedView, hasShortQuota } from './FloatingIsland'
 import { RESET_FORECAST_SOURCE_URL, RESET_FORECAST_STALE_AFTER_MS, ResetForecast } from '../resetForecast'
 import { Language, getLanguage, t, toggleLanguage } from '../i18n'
 import { errorLabel, formatTokens, planLabel as formatPlanLabel } from '../presentation'
@@ -8,10 +8,8 @@ import { errorLabel, formatTokens, planLabel as formatPlanLabel } from '../prese
 function formatRecentTime(epoch?: number, language: Language = getLanguage()) { return epoch ? new Date(epoch * 1000).toLocaleString(language, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) : '--' }
 function formatResetTime(epoch?: number, language: Language = getLanguage()) { return epoch ? new Date(epoch * 1000).toLocaleString(language, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }) : '--' }
 function formatResetDate(epoch?: number, language: Language = getLanguage()) { return epoch ? new Date(epoch * 1000).toLocaleString(language, { month: 'numeric', day: 'numeric' }) : '--' }
-function tokenLabel(snapshot: Snapshot) { const now = new Date(); const date = snapshot.usageDate?.slice(5) ?? `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; return `Token · ${date}` }
+function tokenLabel(snapshot: Snapshot) { const now = new Date(); const date = snapshot.usageDate?.slice(5) ?? `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`; return `Token · ${date.replace('-', '/')}` }
 function value(value: unknown) { return value === undefined || value === null ? '--' : String(value) }
-function isPlusPlan(snapshot: Snapshot) { return snapshot.plan?.trim().toLowerCase() === 'plus' }
-function quotaPercent(snapshot: Snapshot) { return isPlusPlan(snapshot) ? snapshot.fiveHourRemainingPercent : snapshot.quotaRemainingPercent }
 function escapeHtml(value: string) { return value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!)) }
 function taskSignature(snapshot: Snapshot) { return snapshot.tasks.map((task) => `${task.id}:${task.status}:${task.acknowledged}:${task.title}:${task.activity ?? ''}:${task.waitingReason ?? ''}:${task.approvalRequestId ?? ''}:${task.updatedAt}:${task.tokenCount ?? ''}`).join('|') }
 function sourceLabel(source: Snapshot['source'], language: Language = getLanguage()) {
@@ -60,7 +58,7 @@ function renderResetForecast(root: HTMLElement, forecast: ResetForecast, languag
     : `<p class="reset-forecast-empty">${forecast.status === 'loading' ? t('readingForecast', language) : (forecast.error ?? t('forecastUnavailable', language))}</p>`
   root.dataset.status = stale ? 'stale' : forecast.status
   const updatedAt = forecast.fetchedAt ? `${t('forecastUpdatedAt', language)} ${formatRecentTime(Math.floor(forecast.fetchedAt / 1000), language)}` : ''
-  root.innerHTML = `<div class="reset-forecast-head"><div><strong>${t('forecast', language)}</strong><small>${t('publicData', language)}${updatedAt ? ` · ${updatedAt}` : ''}</small></div><span class="reset-forecast-status">${statusText}</span></div><div class="reset-forecast-grid">${metrics}</div><div class="reset-forecast-source"><a href="${RESET_FORECAST_SOURCE_URL}" target="_blank" rel="noreferrer">${t('source', language)}</a><a class="reset-forecast-evidence" href="${RESET_FORECAST_SOURCE_URL}" target="_blank" rel="noreferrer">${t('evidence', language)}</a></div>`
+  root.innerHTML = `<div class="reset-forecast-head"><div><small>${t('publicData', language)}${updatedAt ? ` · ${updatedAt}` : ''}</small></div><span class="reset-forecast-status">${statusText}</span></div><div class="reset-forecast-grid">${metrics}</div><div class="reset-forecast-source"><a href="${RESET_FORECAST_SOURCE_URL}" target="_blank" rel="noreferrer">${t('source', language)}</a><a class="reset-forecast-evidence" href="${RESET_FORECAST_SOURCE_URL}" target="_blank" rel="noreferrer">${t('evidence', language)}</a></div>`
 }
 const HISTORY_DAYS = 7
 const HOURS_PER_DAY = 24
@@ -124,12 +122,12 @@ function renderHistory(root: HTMLElement, snapshot: Snapshot, view: HistoryView,
   }
   const first = values[0]
   const last = values.at(-1)
-  const summaryLabel = values.length ? (view === 'previous' ? t('savedPrevious', language) : t('savedCurrent', language)) : (view === 'previous' ? t('noData', language) : t('noSuccessfulSample', language))
+  const summaryLabel = values.length ? (language === 'zh-CN' ? '已保存' : 'Saved') : (view === 'previous' ? t('noData', language) : t('noSuccessfulSample', language))
   const summaryStart = view === 'current' && (first === undefined || first !== 100) ? 100 : first
   const cycleLabel = view === 'previous' ? t('previousCycle', language) : t('currentCycle', language)
   const width = 1000
-  const height = 150
-  const plotTop = 18
+  const height = 132
+  const plotTop = 6
   const plotBottom = 126
   const x = (index: number) => (index / (chartPoints.length - 1)) * width
   const y = (quota: number) => plotBottom - (Math.max(0, Math.min(100, quota)) / 100) * (plotBottom - plotTop)
@@ -161,10 +159,8 @@ function renderHistory(root: HTMLElement, snapshot: Snapshot, view: HistoryView,
   }).join('')
   const dayLabels = Array.from({ length: HISTORY_DAYS }, (_, day) => {
     const startIndex = day * HOURS_PER_DAY
-    const endIndex = Math.min(chartPoints.length - 1, (day + 1) * HOURS_PER_DAY)
-    const labelIndex = (startIndex + endIndex) / 2
     const point = chartPoints[startIndex]
-    return point ? `<text class="history-day-label" x="${x(labelIndex).toFixed(2)}" y="${height - 5}" text-anchor="middle">${escapeHtml(point.label.split(' ')[0].replace('-', ' - '))}</text>` : ''
+    return point ? `<span class="history-day-label">${escapeHtml(point.label.split(' ')[0].replace('-', '/'))}</span>` : ''
   }).join('')
   const slotWidth = width / chartPoints.length
   const hoverSlots = chartPoints.map((point, index) => {
@@ -173,21 +169,13 @@ function renderHistory(root: HTMLElement, snapshot: Snapshot, view: HistoryView,
       : `${escapeHtml(point.label)} · ${t('weeklyPrefix', language)} ${point.quota}%${point.inferred ? ` · ${t('carriedSample', language)}` : ''}`
     return `<rect class="history-hover-slot" x="${Math.max(0, x(index) - slotWidth / 2).toFixed(2)}" y="${plotTop}" width="${slotWidth.toFixed(2)}" height="${(plotBottom - plotTop).toFixed(2)}" aria-label="${title}"><title>${title}</title></rect>`
   }).join('')
-  root.innerHTML = `<div class="history-summary"><span>${t('weeklyPrefix', language)} ${summaryStart ?? '--'}% → ${last ?? '--'}%</span><span>${summaryLabel}</span></div><div class="history-chart-wrap"><svg class="history-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="${cycleLabel} ${t('weeklyQuotaTrend', language)}"><line class="history-baseline" x1="0" y1="${plotBottom}" x2="${width}" y2="${plotBottom}" />${dividers}<g class="history-day-labels">${dayLabels}</g><g class="history-lines"><path class="history-line" d="${smoothPath(linePoints)}" /></g><g class="history-hover-slots">${hoverSlots}</g></svg></div>`
+  root.innerHTML = `<div class="history-summary"><span>${t('weeklyPrefix', language)} ${summaryStart ?? '--'}% → ${last ?? '--'}%</span><span><span class="history-window">${cycleLabel}</span> · ${summaryLabel}</span></div><div class="history-chart-wrap"><svg class="history-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="${cycleLabel} ${t('weeklyQuotaTrend', language)}"><line class="history-baseline" x1="0" y1="${plotBottom}" x2="${width}" y2="${plotBottom}" />${dividers}<g class="history-lines"><path class="history-line" d="${smoothPath(linePoints)}" /></g><g class="history-hover-slots">${hoverSlots}</g></svg><div class="history-day-labels">${dayLabels}</div></div>`
 }
 
 function renderTaskCounts(root: HTMLElement, snapshot: Snapshot, language: Language = getLanguage()) {
   const counts = taskStatusCounts(snapshot.tasks)
-  const entries: Array<{ status: TaskStatus; label: string; count: number }> = [
-    { status: 'needs_action', label: t('needsAction', language), count: counts.needs_action },
-    { status: 'running', label: t('running', language), count: counts.running },
-    { status: 'completed', label: t('readyForReview', language), count: counts.completed },
-  ].filter((entry) => entry.count > 0)
-  if (!entries.length) {
-    root.innerHTML = `<span class="task-count task-count-empty"><i class="task-count-dot" style="--status-color:${STATUS_COLOR.none}"></i><b>0</b></span>`
-    return
-  }
-  root.innerHTML = entries.map((entry) => `<span class="task-count" aria-label="${entry.label}${entry.count}"><i class="task-count-dot" style="--status-color:${STATUS_COLOR[entry.status]}"></i><b>${entry.count}</b></span>`).join('')
+  root.textContent = (['needs_action', 'running', 'completed'] as const)
+    .map(status => statusLabel(status, language) + ' ' + counts[status]).join('   ')
 }
 
 export interface MountedDetailsView extends MountedView {
@@ -212,17 +200,18 @@ export function mountDetailsPanel(
   onOpenSettings?: () => void,
 ): MountedDetailsView {
   root.innerHTML = `<section class="details-panel" aria-label="额度详情">
-    <header class="details-drag-region" data-tauri-drag-region><div data-tauri-drag-region><small class="quota-status-label" data-tauri-drag-region>CODEX 额度状态</small></div><div class="details-actions"><button class="close-button language-toggle" type="button"></button><button class="close-button pairing-settings-button" type="button"></button><button class="close-button settings-button" type="button"></button></div></header>
+    <header class="details-drag-region" data-tauri-drag-region><h1 data-tauri-drag-region><span class="header-meter" data-tauri-drag-region></span><span class="quota-status-label" data-tauri-drag-region></span></h1><div class="details-actions"><button class="close-button language-toggle" type="button"></button><button class="close-button pairing-settings-button" type="button"></button><button class="close-button settings-button" type="button"></button></div></header>
     <section class="quota-metrics">
-      <div><h1 class="details-title"></h1><small class="reset-label"></small> <strong class="reset-value"></strong><progress max="100"></progress></div>
-      <div><small class="weekly-quota-note"></small><progress max="100"></progress></div>
+      <div><strong class="details-title"></strong><b class="primary-value"></b><small class="reset-value"></small><progress max="100"></progress></div>
+      <div><strong class="weekly-quota-note"></strong><b class="weekly-value"></b><small class="weekly-reset"></small><progress max="100"></progress></div>
     </section>
     <div class="detail-grid"><div><small class="plan-label">当前套餐</small><strong class="plan-value"></strong></div><div><small class="credits-label">可用重置机会</small><strong class="credits-value"></strong></div><div><small class="token-detail-label"></small><strong class="tokens-value"></strong></div></div>
     <div class="freshness"></div>
     <div class="pairing-settings" aria-label="配对设置" hidden></div>
     <div class="task-header"><strong class="task-header-label">任务状态</strong><span class="task-count"></span></div><ul class="task-list"></ul>
-    <div class="history-card" aria-label="近期趋势"><div class="history-head"><strong class="history-title">近期趋势</strong><div class="history-head-actions"><small class="history-window"></small><button class="history-toggle" type="button" hidden></button></div></div><div class="history-content"></div></div>
-    <section class="reset-forecast-card" aria-label="Codex 重置预测"></section>
+    <dialog class="task-dialog" aria-labelledby="task-dialog-title"><form method="dialog"><button></button></form><h2 id="task-dialog-title"></h2><p></p><small></small></dialog>
+    <div class="history-card" aria-label="近期趋势"><div class="history-head"><strong class="history-title">近期趋势</strong><div class="history-head-actions"><button class="history-toggle" type="button" hidden></button></div></div><div class="history-content"></div></div>
+    <details class="reset-forecast-card" open><summary></summary><div class="forecast-body"></div></details>
     <div class="refresh-feedback" aria-live="polite"></div><button class="refresh-button" type="button"></button>
   </section>`
 
@@ -231,7 +220,10 @@ export function mountDetailsPanel(
   const quotaStatusLabel = root.querySelector<HTMLElement>('.quota-status-label')!
   const weeklyQuotaNote = root.querySelector<HTMLElement>('.weekly-quota-note')!
   const [primaryMeter, weeklyMeter] = Array.from(root.querySelectorAll<HTMLProgressElement>('.quota-metrics progress'))
-  const resetLabel = root.querySelector<HTMLElement>('.reset-label')!
+  const ring = panel.querySelector<HTMLElement>('.header-meter')!
+  const primaryValue = panel.querySelector<HTMLElement>('.primary-value')!
+  const weeklyValue = panel.querySelector<HTMLElement>('.weekly-value')!
+  const weeklyReset = panel.querySelector<HTMLElement>('.weekly-reset')!
   const resetValue = root.querySelector<HTMLElement>('.reset-value')!
   const planValue = root.querySelector<HTMLElement>('.plan-value')!
   const planLabel = root.querySelector<HTMLElement>('.plan-label')!
@@ -240,8 +232,7 @@ export function mountDetailsPanel(
   const tokenDetailLabel = root.querySelector<HTMLElement>('.token-detail-label')!
   const tokensValue = root.querySelector<HTMLElement>('.tokens-value')!
   const freshness = root.querySelector<HTMLElement>('.freshness')!
-  const resetForecastCard = root.querySelector<HTMLElement>('.reset-forecast-card')!
-  const historyWindow = root.querySelector<HTMLElement>('.history-window')!
+  const resetForecastCard = root.querySelector<HTMLElement>('.forecast-body')!
   const historyToggle = root.querySelector<HTMLButtonElement>('.history-toggle')!
   const historyContent = root.querySelector<HTMLElement>('.history-content')!
   const historyCard = root.querySelector<HTMLElement>('.history-card')!
@@ -255,7 +246,7 @@ export function mountDetailsPanel(
   const taskList = root.querySelector<HTMLElement>('.task-list')!
   const refreshButton = root.querySelector<HTMLButtonElement>('.refresh-button')!
   const refreshFeedback = root.querySelector<HTMLElement>('.refresh-feedback')!
-  let lastTaskSignature = ''
+  let lastTaskSignature: string | undefined
   let currentPairingOpen = pairingSettingsOpen
   let currentPairingInfo = pairingInfo
   let language = getLanguage()
@@ -271,14 +262,15 @@ export function mountDetailsPanel(
   historyToggle.addEventListener('click', () => {
     historyView = historyView === 'current' ? 'previous' : 'current'
     if (historySnapshot) {
-      historyWindow.textContent = historyView === 'previous' ? t('previousCycle', language) : t('currentCycle', language)
-      historyToggle.textContent = historyView === 'previous' ? t('backToCurrent', language) : t('viewPrevious', language)
+      historyToggle.textContent = historyView === 'previous' ? t('backToCurrent', language) : t('previousCycle', language)
       renderHistory(historyContent, historySnapshot, historyView, language)
     }
   })
   refreshButton.addEventListener('click', onRefresh)
   if (onAdvance) panel.addEventListener('dblclick', (event) => {
-    if ((event.target as HTMLElement).closest('button,a,input,select,textarea,summary') || window.getSelection()?.toString()) return
+    const target = event.target as Element
+    if (target.closest('button,a,input,select,textarea,summary,dialog,.task-copy')) return
+    if (!target.closest('header') && window.getSelection()?.toString()) return
     onAdvance()
   })
 
@@ -294,9 +286,10 @@ export function mountDetailsPanel(
       : ''
   }
   const updateLanguageChrome = () => {
+    panel.lang = language
     panel.setAttribute('aria-label', t('quotaDetails', language))
-    resetForecastCard.setAttribute('aria-label', t('forecast', language))
-    quotaStatusLabel.textContent = t('quotaStatus', language)
+    panel.querySelector('.reset-forecast-card summary')!.textContent = t('forecast', language)
+    quotaStatusLabel.textContent = language === 'zh-CN' ? 'Codex 额度' : 'Codex quota'
     planLabel.textContent = t('currentPlan', language)
     creditsLabel.textContent = t('resetCredits', language)
     historyTitle.textContent = t('recentTrend', language)
@@ -343,12 +336,21 @@ export function mountDetailsPanel(
   return {
     update(snapshot) {
       latestStatus = snapshot.status
-      const plus = isPlusPlan(snapshot)
-      const percent = quotaPercent(snapshot)
-      title.textContent = `${plus ? t('fiveHourRemaining', language) : t('weeklyRemaining', language)} ${value(percent)}${percent === undefined ? '' : '%'}`
-      resetLabel.textContent = plus ? t('fiveHourReset', language) : t('nextReset', language)
-      resetValue.textContent = formatResetTime(plus ? snapshot.fiveHourResetsAt : snapshot.quotaResetsAt, language)
-      weeklyQuotaNote.textContent = plus ? `${t('weeklyRemaining', language)} ${value(snapshot.quotaRemainingPercent)}${snapshot.quotaRemainingPercent === undefined ? '' : '%'}, ${t('quotaResetAt', language)} ${formatResetDate(snapshot.quotaResetsAt, language)}` : ''
+      const plus = hasShortQuota(snapshot)
+      const percent = plus ? snapshot.fiveHourRemainingPercent : snapshot.quotaRemainingPercent
+      const zh = language === 'zh-CN'
+      const reset = (date: string) => zh ? date + ' 重置' : 'Reset ' + date.replace(',', '')
+      const remaining = (n?: number) => n == null ? '--' : n + '%'
+      title.textContent = plus ? (zh ? '5小时剩余' : '5-hour remaining') : t('weeklyRemaining', language)
+      primaryValue.textContent = remaining(percent)
+      primaryValue.classList.toggle('three-digits', percent === 100)
+      resetValue.textContent = reset(formatResetTime(plus ? snapshot.fiveHourResetsAt : snapshot.quotaResetsAt, language))
+      weeklyQuotaNote.textContent = t('weeklyRemaining', language)
+      weeklyValue.textContent = remaining(snapshot.quotaRemainingPercent)
+      weeklyReset.textContent = reset(formatResetDate(snapshot.quotaResetsAt, language))
+      ring.style.setProperty('--quota', remaining(percent ?? 0))
+      primaryMeter.setAttribute('aria-label', title.textContent)
+      weeklyMeter.setAttribute('aria-label', weeklyQuotaNote.textContent)
       primaryMeter.hidden = percent == null
       primaryMeter.value = percent ?? 0
       weeklyMeter.parentElement!.hidden = !plus
@@ -372,11 +374,11 @@ export function mountDetailsPanel(
         renderTaskList(taskList, snapshot.tasks, onAcknowledge, onApproval, language)
         lastTaskSignature = signature
       }
+      updateActivityTimes(taskList, language)
       renderTaskCounts(taskCount, snapshot, language)
       historySnapshot = snapshot
-      historyWindow.textContent = historyView === 'previous' ? t('previousCycle', language) : t('currentCycle', language)
       historyToggle.hidden = false
-      historyToggle.textContent = historyView === 'previous' ? t('backToCurrent', language) : t('viewPrevious', language)
+      historyToggle.textContent = historyView === 'previous' ? t('backToCurrent', language) : t('previousCycle', language)
       renderHistory(historyContent, snapshot, historyView, language)
     },
     setRefreshing(value) {
@@ -407,7 +409,7 @@ export function mountDetailsPanel(
     },
     setLanguage(value) {
       language = value
-      lastTaskSignature = ''
+      lastTaskSignature = undefined
       updateLanguageChrome()
       if (historySnapshot) this.update(historySnapshot)
       else renderResetForecast(resetForecastCard, currentResetForecast, language)

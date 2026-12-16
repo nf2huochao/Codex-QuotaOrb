@@ -23,10 +23,10 @@ let theme: ThemeId = typeof window === 'undefined' ? 'sage' : readTheme()
 
 export function getTheme(): ThemeId { return theme }
 
-export function setTheme(next: ThemeId): ThemeId {
+export function setTheme(next: ThemeId, persist = true): ThemeId {
   theme = THEME_PRESETS.some((preset) => preset.id === next) ? next : 'sage'
   if (typeof document !== 'undefined') document.documentElement.dataset.theme = theme
-  try { window.localStorage.setItem(STORAGE_KEY, theme) } catch { /* local storage may be unavailable */ }
+  if (persist) try { window.localStorage.setItem(STORAGE_KEY, theme) } catch { /* local storage may be unavailable */ }
   if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(THEME_EVENT, { detail: theme }))
   return theme
 }

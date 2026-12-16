@@ -19,12 +19,12 @@ function tokenLabel(snapshot: Snapshot) {
   return `Token · ${date}`
 }
 
-function isPlusPlan(snapshot: Snapshot) {
-  return snapshot.plan?.trim().toLowerCase() === 'plus'
+export function hasShortQuota(snapshot: Snapshot) {
+  return snapshot.fiveHourRemainingPercent != null || snapshot.plan?.trim().toLowerCase() === 'plus'
 }
 
 function quotaPercent(snapshot: Snapshot) {
-  return isPlusPlan(snapshot) ? snapshot.fiveHourRemainingPercent : snapshot.quotaRemainingPercent
+  return hasShortQuota(snapshot) ? snapshot.fiveHourRemainingPercent : snapshot.quotaRemainingPercent
 }
 
 function drawQuotaRing(ring: HTMLElement, percent?: number) {
@@ -160,11 +160,11 @@ export function mountFloatingIsland(root: HTMLElement, onOpen: () => void): Moun
       }
       percentLabel.textContent = percent === undefined ? '--' : `${percent}%`
       button.classList.toggle('island-stale', snapshot.status !== 'fresh')
-      const plus = isPlusPlan(snapshot)
+      const plus = hasShortQuota(snapshot)
       const weeklyPercent = snapshot.quotaRemainingPercent
       button.setAttribute('aria-label', t('openDetails', language))
-      quotaLabel.textContent = plus ? `${t('weeklyShort', language)} ${weeklyPercent === undefined ? '--' : `${weeklyPercent}%`}` : t('weeklyRemaining', language)
-      quotaCopy.textContent = snapshot.status !== 'fresh' ? t('dataPending', language) : plus ? (language === 'en-US' ? '5-hour' : t('fiveHourQuota', language)) : t('quotaAvailable', language)
+      quotaLabel.textContent = plus ? `${t('weeklyShort', language)} ${weeklyPercent === undefined ? '--' : `${weeklyPercent}%`}` : language === 'en-US' ? 'Weekly' : t('weeklyRemaining', language)
+      quotaCopy.textContent = snapshot.status !== 'fresh' ? (language === 'en-US' ? 'Pending' : t('dataPending', language)) : plus ? (language === 'en-US' ? '5-hour' : t('fiveHourQuota', language)) : language === 'en-US' ? 'Available' : t('quotaAvailable', language)
       const summary = islandSummary(snapshot)
       taskDot.style.setProperty('--status-color', STATUS_COLOR[summary.status])
       taskLabel.textContent = t('taskStatus', language)
